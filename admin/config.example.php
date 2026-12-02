@@ -13,3 +13,14 @@ define('STAFF_HASH', '');
 define('STAFF_SALT', '');
 define('STAFF_ITER', 100000);
 define('DATA_DIR', __DIR__ . '/../data/');
+
+// ---- Sincronización con el calendario de Nextcloud (web → Nextcloud) ----
+// Genera la contraseña de aplicación en Nextcloud con:
+//   occ user:auth-tokens:add --password-from-env --name programacion-web-sync lebeche
+define('NC_USER', 'lebeche');
+define('NC_APP_TOKEN', '');
+define('NC_CALENDAR_URL', 'https://nube.corrientelebeche.es/remote.php/dav/calendars/lebeche/programacion-web/');
+
+// ---- Modo mantenimiento (script del NAS que activa/desactiva Nextcloud) ----
+// Script: /usr/local/bin/lebeche-mantenimiento.sh  (requiere sudoers NOPASSWD para el usuario web)
+define('MANT_SCRIPT', '/usr/local/bin/lebeche-mantenimiento.sh');

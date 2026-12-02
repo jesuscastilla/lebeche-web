@@ -51,10 +51,10 @@
       <div class="contenedor hero__interior">
         <img src="assets/lebeche-logo-azul.png" width="128" height="128"
           alt="Logotipo de Lebeche, asociación cultural y vecinal de Salobreña" class="hero__logo" fetchpriority="high">
-        <p class="hero__sobre">Asociación cultural y vecinal de Salobreña</p>
+        <p class="hero__sobre" id="hero-sobre">Asociación cultural y vecinal de Salobreña</p>
         <h1 class="hero__titulo">Lebeche</h1>
-        <p class="hero__lema">Cultura, barrio y memoria compartida</p>
-        <p class="hero__texto">
+        <p class="hero__lema" id="hero-lema">Cultura, barrio y memoria compartida</p>
+        <p class="hero__texto" id="hero-texto">
           Somos una asociación vecinal que pone en marcha proyectos para el barrio:
           una biblioteca autogestionada, una agenda común y herramientas digitales libres.
           Todo hecho en casa, sin publicidad y con los datos en Salobreña.
@@ -68,14 +68,14 @@
 
     <section class="seccion" id="asociacion">
       <div class="contenedor">
-        <p class="etiqueta">La asociación</p>
-        <h2 class="titulo">Un proyecto <em>de barrio</em></h2>
-        <p class="intro">
+        <p class="etiqueta" id="etiqueta-asociacion">La asociación</p>
+        <h2 class="titulo"><span id="titulo-asociacion">Un proyecto</span> <em id="em-asociacion">de barrio</em></h2>
+        <p class="intro" id="intro-asociacion">
           Lebeche es una asociación cultural y vecinal de Salobreña (Granada). Trabajamos de
           forma horizontal para cuidar el barrio, la cultura y la memoria colectiva, y para
           que la tecnología esté al servicio de las vecinas, no al revés.
         </p>
-        <div class="columnas">
+        <div class="columnas" id="tarjetas-asociacion">
           <article class="tarjeta tarjeta--valor">
             <span class="tarjeta__icono" aria-hidden="true">🏘️</span>
             <h3>Vecinal y cercana</h3>
@@ -100,9 +100,9 @@
 
     <section class="seccion seccion--fondo" id="programacion">
       <div class="contenedor">
-        <p class="etiqueta">Programación</p>
-        <h2 class="titulo">Próximos <em>días</em></h2>
-        <p class="intro">Lo que tenemos preparado en Acalencá y en la asociación durante los próximos días.</p>
+        <p class="etiqueta" id="etiqueta-programacion">Programación</p>
+        <h2 class="titulo"><span id="titulo-programacion">Próximos</span> <em id="em-programacion">días</em></h2>
+        <p class="intro" id="intro-programacion">Lo que tenemos preparado en Acalencá y en la asociación durante los próximos días.</p>
 
         <div class="apertura">
           <span class="apertura__icono" aria-hidden="true">📅</span>
@@ -119,18 +119,18 @@
 
     <section class="seccion seccion--fondo" id="noticias">
       <div class="contenedor">
-        <p class="etiqueta">Noticias</p>
-        <h2 class="titulo">Lo último <em>de Lebeche</em></h2>
-        <p class="intro">Novedades de la asociación, de la Barrioteca y de nuestras aplicaciones.</p>
+        <p class="etiqueta" id="etiqueta-noticias">Noticias</p>
+        <h2 class="titulo"><span id="titulo-noticias">Lo último</span> <em id="em-noticias">de Lebeche</em></h2>
+        <p class="intro" id="intro-noticias">Novedades de la asociación, de la Barrioteca y de nuestras aplicaciones.</p>
         <div class="noticias" id="listaNoticias"></div>
       </div>
     </section>
 
     <section class="seccion" id="apps">
       <div class="contenedor">
-        <p class="etiqueta">Nuestras apps</p>
-        <h2 class="titulo">Aplicaciones <em>de la asociación</em></h2>
-        <p class="intro">Herramientas sencillas para el día a día. Las que están en preparación se irán activando poco a
+        <p class="etiqueta" id="etiqueta-apps">Nuestras apps</p>
+        <h2 class="titulo"><span id="titulo-apps">Aplicaciones</span> <em id="em-apps">de la asociación</em></h2>
+        <p class="intro" id="intro-apps">Herramientas sencillas para el día a día. Las que están en preparación se irán activando poco a
           poco.</p>
         <div class="apps" id="listaApps"></div>
       </div>
@@ -138,40 +138,16 @@
 
     <section class="seccion seccion--fondo" id="barrioteca">
       <div class="contenedor">
-        <p class="etiqueta">Proyecto destacado</p>
-        <h2 class="titulo">Barrioteca <em>Acalencá</em></h2>
-        <p class="intro">La biblioteca vecinal autogestionada de Acalencá. Cualquier vecina puede asociarse, llevarse
+        <p class="etiqueta" id="etiqueta-barrioteca">Proyecto destacado</p>
+        <h2 class="titulo"><span id="titulo-barrioteca">Barrioteca</span> <em id="em-barrioteca">Acalencá</em></h2>
+        <p class="intro" id="intro-barrioteca">La biblioteca vecinal autogestionada de Acalencá. Cualquier vecina puede asociarse, llevarse
           libros en préstamo y devolverlos cuando termine de leerlos.</p>
 
-        <div class="pasos">
-          <div class="paso"><span class="paso__num">1</span>
-            <h3>Hazte socia</h3>
-            <p>Pide tu número de socia en la asociación. Con él entrarás en la aplicación.</p>
-          </div>
-          <div class="paso"><span class="paso__num">2</span>
-            <h3>Identifícate</h3>
-            <p>Abre la aplicación desde tu móvil y escribe tu número de socia.</p>
-          </div>
-          <div class="paso"><span class="paso__num">3</span>
-            <h3>Llévate un libro</h3>
-            <p>Escanea el código de barras del libro con la cámara y el préstamo queda registrado.</p>
-          </div>
-          <div class="paso"><span class="paso__num">4</span>
-            <h3>Devuélvelo</h3>
-            <p>Al terminar, escanea de nuevo el mismo código y el libro vuelve a estar disponible.</p>
-          </div>
-          <div class="paso"><span class="paso__num">5</span>
-            <h3>Consulta el catálogo</h3>
-            <p>Busca libros por título, autora o ISBN y mira cuáles están disponibles.</p>
-          </div>
-        </div>
+        <div class="pasos" id="pasos-barrioteca"></div>
 
         <div class="instalacion">
-          <h3>Cómo tenerla en el móvil</h3>
-          <p><strong>Android:</strong> abre Google Play, busca «Barrioteca Acalencá» y pulsa «Instalar».</p>
-          <p><strong>iPhone / iPad:</strong> abre la web en Safari y toca Compartir → «Añadir a pantalla de inicio».</p>
-          <p><strong>Navegador:</strong> también puedes usarla desde la web sin instalar nada, aunque recomendamos que
-            uses la app oficial para tu dispositivo.</p>
+          <h3 id="instalacion-titulo">Cómo tenerla en el móvil</h3>
+          <div id="parrafos-instalacion"></div>
           <a href="https://www.corrientelebeche.es/barrioteca/" target="_blank" rel="noopener"
             class="boton boton--azul">Abrir la Barrioteca ↗</a>
         </div>
@@ -180,9 +156,9 @@
 
     <section class="seccion" id="ubicacion">
       <div class="contenedor">
-        <p class="etiqueta">Ubicación</p>
-        <h2 class="titulo">Dónde <em>estamos</em></h2>
-        <p class="intro">Nuestra sede y la Barrioteca Acalencá están en el espacio vecinal Acalencá, en Salobreña.
+        <p class="etiqueta" id="etiqueta-ubicacion">Ubicación</p>
+        <h2 class="titulo"><span id="titulo-ubicacion">Dónde</span> <em id="em-ubicacion">estamos</em></h2>
+        <p class="intro" id="intro-ubicacion">Nuestra sede y la Barrioteca Acalencá están en el espacio vecinal Acalencá, en Salobreña.
         </p>
         <div class="ubicacion">
           <div class="ubicacion__datos">
@@ -201,9 +177,9 @@
 
     <section class="seccion seccion--fondo" id="contacto">
       <div class="contenedor">
-        <p class="etiqueta">Contacto</p>
-        <h2 class="titulo">Habla con <em>nosotras</em></h2>
-        <p class="intro">Escríbenos por correo, por Instagram o acércate al espacio vecinal. Estaremos encantadas de contarte más.
+        <p class="etiqueta" id="etiqueta-contacto">Contacto</p>
+        <h2 class="titulo"><span id="titulo-contacto">Habla con</span> <em id="em-contacto">nosotras</em></h2>
+        <p class="intro" id="intro-contacto">Escríbenos por correo, por Instagram o acércate al espacio vecinal. Estaremos encantadas de contarte más.
         </p>
         <div class="contacto" id="listaContacto"></div>
       </div>
@@ -215,7 +191,7 @@
     <div class="contenedor pie__interior">
       <div class="pie__col pie__col--marca">
         <img src="assets/lebeche-logo-azul.png" width="64" height="64" alt="Logotipo de Lebeche" class="pie__logo">
-        <p><strong>Lebeche</strong> es una asociación cultural y vecinal de Salobreña (Granada). Cultura, barrio y
+        <p id="pie-marca"><strong>Lebeche</strong> es una asociación cultural y vecinal de Salobreña (Granada). Cultura, barrio y
           memoria compartida.</p>
       </div>
       <div class="pie__col">
@@ -230,7 +206,7 @@
       </div>
       <div class="pie__col">
         <h4>Créditos</h4>
-        <p>Proyecto impulsado por <strong>Lebeche</strong>.<br>Diseño y desarrollo: <a href="https://jesuscastilla.github.io/portfolio-pelotxo/" target="_blank" rel="noopener"><strong>Pelotxo</strong></a>
+        <p id="pie-creditos">Proyecto impulsado por <strong>Lebeche</strong>.<br>Diseño y desarrollo: <a href="https://jesuscastilla.github.io/portfolio-pelotxo/" target="_blank" rel="noopener"><strong>Pelotxo</strong></a>
           (@pelochochi).</p>
       </div>
     </div>
@@ -239,10 +215,19 @@
     </div>
   </footer>
 
+  <div class="mantenimiento" id="mantenimiento" hidden>
+    <div class="mantenimiento__caja">
+      <div class="mantenimiento__logo" aria-hidden="true">🌊</div>
+      <h1 id="mantenimientoTitulo">En mantenimiento</h1>
+      <p id="mantenimientoMensaje">Estamos haciendo mejoras. Volveremos en un rato, ¡gracias por la paciencia!</p>
+    </div>
+  </div>
+
   <script src="js/datos.js"></script>
   <script src="js/apps.js"></script>
   <script src="js/noticias.js"></script>
   <script src="js/programacion.js"></script>
+  <script src="js/contenido.js"></script>
   <script src="js/main.js"></script>
 </body>
 

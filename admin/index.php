@@ -74,6 +74,8 @@ $csrf = isset($_SESSION['lebeche_csrf']) ? $_SESSION['lebeche_csrf'] : '';
     <button class="admin__tab" data-tab="noticias" type="button">Noticias</button>
     <button class="admin__tab" data-tab="apps" type="button">Apps</button>
     <button class="admin__tab" data-tab="datos" type="button">Contacto y ubicación</button>
+    <button class="admin__tab" data-tab="contenido" type="button">Textos de la web</button>
+    <button class="admin__tab" data-tab="mantenimiento" type="button">Mantenimiento</button>
   </nav>
   <a class="admin__salir" href="logout.php">Salir</a>
 </header>
@@ -103,6 +105,19 @@ $csrf = isset($_SESSION['lebeche_csrf']) ? $_SESSION['lebeche_csrf'] : '';
     <h2>Contacto y ubicación</h2>
     <div id="form-datos"></div>
     <button class="btn btn--guardar" data-save="datos" type="button">Guardar contacto y ubicación</button>
+  </section>
+
+  <section class="admin__panel" id="panel-contenido">
+    <h2>Textos de la web</h2>
+    <div id="form-contenido"></div>
+    <button class="btn btn--guardar" data-save="contenido" type="button">Guardar textos</button>
+  </section>
+
+  <section class="admin__panel" id="panel-mantenimiento">
+    <h2>Mantenimiento</h2>
+    <p class="admin__nota">Al activarlo se bloquea la web, la Barrioteca y Nextcloud (modo mantenimiento) para todas las personas.</p>
+    <div id="form-mantenimiento"></div>
+    <button class="btn btn--guardar" data-save="mantenimiento" type="button">Guardar mantenimiento</button>
   </section>
 
   <div class="admin__estado" id="estado" role="status" aria-live="polite"></div>

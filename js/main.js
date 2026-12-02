@@ -199,25 +199,32 @@
 
   function icsFechaYHora(e) {
     var fecha = String(e.fecha || "").replace(/-/g, "");
+    var fechaFinRaw = String(e.fechaFin || "").replace(/-/g, "");
+    var fechaFin = (fechaFinRaw.length === 8 && fechaFinRaw >= fecha) ? fechaFinRaw : fecha;
     function fmt(d) { return d.getUTCFullYear() + pad2(d.getUTCMonth() + 1) + pad2(d.getUTCDate()) + "T" + pad2(d.getUTCHours()) + pad2(d.getUTCMinutes()) + "00"; }
     function fmtD(d) { return d.getUTCFullYear() + pad2(d.getUTCMonth() + 1) + pad2(d.getUTCDate()); }
+    function baseDe(f, h) {
+      var p = String(h).split(":");
+      var hh = parseInt(p[0] || "0", 10), mm = parseInt(p[1] || "0", 10);
+      var y = parseInt(f.slice(0, 4), 10), mo = parseInt(f.slice(4, 6), 10) - 1, dia = parseInt(f.slice(6, 8), 10);
+      return new Date(Date.UTC(y, mo, dia, hh, mm));
+    }
     if (e.hora) {
-      var p = String(e.hora).split(":");
-      var h = parseInt(p[0] || "0", 10), m = parseInt(p[1] || "0", 10);
-      var y = parseInt(fecha.slice(0, 4), 10), mo = parseInt(fecha.slice(4, 6), 10) - 1, dia = parseInt(fecha.slice(6, 8), 10);
-      var base = new Date(Date.UTC(y, mo, dia, h, m));
+      var base = baseDe(fecha, e.hora);
       var fin;
-      if (e.horaFin) {
-        var pf = String(e.horaFin).split(":");
-        var hf = parseInt(pf[0] || "0", 10), mf = parseInt(pf[1] || "0", 10);
-        fin = new Date(Date.UTC(y, mo, dia, hf, mf));
-      } else {
-        fin = new Date(base.getTime() + 2 * 3600000);
-      }
+      if (e.horaFin) fin = baseDe(fechaFin, e.horaFin);
+      else if (fechaFin !== fecha) fin = baseDe(fechaFin, e.hora);
+      else fin = new Date(base.getTime() + 2 * 3600000);
       return { start: fmt(base), end: fmt(fin), allDay: false };
     }
     var y2 = parseInt(fecha.slice(0, 4), 10), mo2 = parseInt(fecha.slice(4, 6), 10) - 1, dia2 = parseInt(fecha.slice(6, 8), 10);
-    var sig = new Date(Date.UTC(y2, mo2, dia2 + 1));
+    var sig;
+    if (fechaFin !== fecha) {
+      var yf = parseInt(fechaFin.slice(0, 4), 10), mf = parseInt(fechaFin.slice(4, 6), 10) - 1, df = parseInt(fechaFin.slice(6, 8), 10);
+      sig = new Date(Date.UTC(yf, mf, df + 1));
+    } else {
+      sig = new Date(Date.UTC(y2, mo2, dia2 + 1));
+    }
     return { start: fecha, end: fmtD(sig), allDay: true };
   }
 
@@ -289,9 +296,15 @@
     var fecha = crear("div", "evento__fecha");
     var dia = crear("span", "evento__dia");
     var mes = crear("span", "evento__mes");
+    var fechaFinEv = fechaValida(e.fechaFin);
     if (fechaEv) {
-      dia.textContent = formatoDia.format(fechaEv);
-      mes.textContent = formatoMes.format(fechaEv);
+      if (fechaFinEv && e.fechaFin !== e.fecha) {
+        dia.textContent = formatoDia.format(fechaEv) + "–" + formatoDia.format(fechaFinEv);
+        mes.textContent = formatoMes.format(fechaFinEv);
+      } else {
+        dia.textContent = formatoDia.format(fechaEv);
+        mes.textContent = formatoMes.format(fechaEv);
+      }
     } else {
       dia.textContent = "…";
       mes.textContent = "Por confirmar";
@@ -365,7 +378,8 @@
     var porConfirmar = [];
     eventos.forEach(function (e) {
       var d = fechaValida(e.fecha);
-      if (d && d >= hoy) proximos.push(e);
+      var df = fechaValida(e.fechaFin);
+      if (d && (d >= hoy || (df && df >= hoy))) proximos.push(e);
       else if (!d && (e.titulo || e.etiqueta || e.texto)) porConfirmar.push(e);
     });
 
@@ -443,6 +457,107 @@
     }
   }
 
+  // ---- Textos de la web (contenido) ----
+  function pintarSeccion(c, clave) {
+    var s = c[clave] || {};
+    setText("etiqueta-" + clave, s.etiqueta);
+    var t = document.getElementById("titulo-" + clave);
+    var em = document.getElementById("em-" + clave);
+    if (t) t.textContent = s.titulo || "";
+    if (em) {
+      em.textContent = s.em || "";
+      em.style.display = s.em ? "" : "none";
+    }
+    setText("intro-" + clave, s.intro);
+  }
+
+  function crearTarjeta(t) {
+    var art = crear("article", "tarjeta tarjeta--valor");
+    var icono = crear("span", "tarjeta__icono");
+    icono.textContent = t.icono || "🏘️";
+    icono.setAttribute("aria-hidden", "true");
+    var titulo = crear("h3", "");
+    titulo.textContent = t.titulo || "";
+    var texto = crear("p", "");
+    texto.textContent = t.texto || "";
+    art.appendChild(icono);
+    art.appendChild(titulo);
+    art.appendChild(texto);
+    return art;
+  }
+
+  function crearPaso(p, idx) {
+    var div = crear("div", "paso");
+    var num = crear("span", "paso__num");
+    num.textContent = String(idx + 1);
+    var titulo = crear("h3", "");
+    titulo.textContent = p.titulo || "";
+    var texto = crear("p", "");
+    texto.textContent = p.texto || "";
+    div.appendChild(num);
+    div.appendChild(titulo);
+    div.appendChild(texto);
+    return div;
+  }
+
+  function renderContenido(c) {
+    var hero = c.hero || {};
+    setText("hero-sobre", hero.sobre);
+    setText("hero-lema", hero.lema);
+    setText("hero-texto", hero.texto);
+
+    pintarSeccion(c, "asociacion");
+    var col = document.getElementById("tarjetas-asociacion");
+    if (col && (c.asociacion || {}).tarjetas) {
+      col.innerHTML = "";
+      c.asociacion.tarjetas.forEach(function (t) { col.appendChild(crearTarjeta(t)); });
+    }
+
+    pintarSeccion(c, "programacion");
+    pintarSeccion(c, "noticias");
+    pintarSeccion(c, "apps");
+    pintarSeccion(c, "ubicacion");
+    pintarSeccion(c, "contacto");
+    pintarSeccion(c, "barrioteca");
+
+    var pasos = document.getElementById("pasos-barrioteca");
+    if (pasos && (c.barrioteca || {}).pasos) {
+      pasos.innerHTML = "";
+      c.barrioteca.pasos.forEach(function (p, i) { pasos.appendChild(crearPaso(p, i)); });
+    }
+
+    var inst = (c.barrioteca || {}).instalacion || {};
+    setText("instalacion-titulo", inst.titulo);
+    var pars = document.getElementById("parrafos-instalacion");
+    if (pars && inst.parrafos) {
+      pars.innerHTML = "";
+      inst.parrafos.forEach(function (p) {
+        var el = crear("p", "");
+        el.textContent = p;
+        pars.appendChild(el);
+      });
+    }
+
+    var pie = c.pie || {};
+    setText("pie-marca", pie.marca);
+    setText("pie-creditos", pie.creditos);
+  }
+
+  // ---- Mantenimiento ----
+  function aplicarMantenimiento(m) {
+    var overlay = document.getElementById("mantenimiento");
+    if (!overlay) return;
+    if (m && m.activo) {
+      document.getElementById("mantenimientoTitulo").textContent = m.titulo || "En mantenimiento";
+      document.getElementById("mantenimientoMensaje").textContent = m.mensaje || "";
+      overlay.hidden = false;
+      document.body.classList.add("mantenimiento--activo");
+    } else {
+      overlay.hidden = true;
+      document.body.classList.remove("mantenimiento--activo");
+    }
+  }
+
   // ---- Carga de datos (JSON) con respaldo a los valores por defecto ----
   function cargar(tipo, porDefecto) {
     return fetch("data/" + tipo + ".json", { cache: "no-cache" })
@@ -454,7 +569,9 @@
     cargar("programacion", window.PROGRAMACION_LEBECHE || null),
     cargar("noticias", window.NOTICIAS_LEBECHE || []),
     cargar("apps", window.APPS_LEBECHE || []),
-    cargar("datos", window.DATOS_LEBECHE || {})
+    cargar("datos", window.DATOS_LEBECHE || {}),
+    cargar("contenido", window.CONTENIDO_LEBECHE || {}),
+    cargar("mantenimiento", { activo: false })
   ]).then(function (r) {
     window._lebecheDatos = r[3] || window.DATOS_LEBECHE || {};
 
@@ -464,7 +581,9 @@
       [renderProgramacion, r[0]],
       [renderNoticias, r[1]],
       [renderApps, r[2]],
-      [renderContactoUbicacion, r[3]]
+      [renderContactoUbicacion, r[3]],
+      [renderContenido, r[4]],
+      [aplicarMantenimiento, r[5]]
     ].forEach(function (par) {
       try {
         par[0](par[1]);

@@ -27,6 +27,19 @@
     return el;
   }
 
+  // Textarea grande con límite de caracteres y contador
+  function textareaLim(cls, valor, placeholder, max) {
+    var env = h("div", "campo__env");
+    var el = textarea(cls, valor, placeholder);
+    el.maxLength = max;
+    el.classList.add("campo__textarea");
+    env.appendChild(el);
+    var cont = h("span", "campo__contador", String((valor || "").length) + "/" + max);
+    el.addEventListener("input", function () { cont.textContent = el.value.length + "/" + max; });
+    env.appendChild(cont);
+    return env;
+  }
+
   function select(cls, opciones, valor) {
     var el = document.createElement("select");
     el.className = cls;
@@ -56,7 +69,7 @@
     return b;
   }
 
-  var datos = { programacion: null, noticias: null, apps: null, datos: null };
+  var datos = { programacion: null, noticias: null, apps: null, datos: null, contenido: null, mantenimiento: null };
 
   function get(tipo) {
     return fetch("../data/" + tipo + ".json", { cache: "no-cache" })
@@ -65,18 +78,26 @@
   }
 
   function vacioProgramacion() { return { viernes: { titulo: "", texto: "" }, proximos: [] }; }
+  function vacioContenido() {
+    return { hero: {}, asociacion: { tarjetas: [] }, programacion: {}, noticias: {}, apps: {},
+      barrioteca: { pasos: [], instalacion: { parrafos: [] } }, ubicacion: {}, contacto: {}, pie: {} };
+  }
 
   function cargar() {
-    return Promise.all([get("programacion"), get("noticias"), get("apps"), get("datos")])
+    return Promise.all([get("programacion"), get("noticias"), get("apps"), get("datos"), get("contenido"), get("mantenimiento")])
       .then(function (r) {
         datos.programacion = r[0] || vacioProgramacion();
         datos.noticias = r[1] || [];
         datos.apps = r[2] || [];
         datos.datos = r[3] || { asociacion: {}, ubicacion: {}, contacto: [] };
+        datos.contenido = r[4] || vacioContenido();
+        datos.mantenimiento = r[5] || { activo: false, titulo: "", mensaje: "" };
         renderProgramacion();
         renderNoticias();
         renderApps();
         renderDatos();
+        renderContenido();
+        renderMantenimiento();
       });
   }
 
@@ -123,6 +144,8 @@
       else if (tipo === "noticias") data = recogerNoticias();
       else if (tipo === "apps") data = recogerApps();
       else if (tipo === "datos") data = recogerDatos();
+      else if (tipo === "contenido") data = recogerContenido();
+      else if (tipo === "mantenimiento") data = recogerMantenimiento();
       if (data !== null) guardar(tipo, data);
     });
   });
@@ -179,11 +202,12 @@
     ev = ev || {};
     var f = fila();
     f.appendChild(campo("Fecha", input("date", "campo__control fila__fecha", ev.fecha || "")));
+    f.appendChild(campo("Hasta (opcional)", input("date", "campo__control fila__fechaFin", ev.fechaFin || "")));
     f.appendChild(campo("Hora", input("time", "campo__control fila__hora", ev.hora || "")));
     f.appendChild(campo("Hora fin", input("time", "campo__control fila__horaFin", ev.horaFin || "")));
     f.appendChild(campo("Título", input("text", "campo__control fila__titulo fila--ancha", ev.titulo || "", "Título")));
     f.appendChild(campo("Etiqueta", input("text", "campo__control fila__etiqueta", ev.etiqueta || "", "Taller, Actividad…")));
-    f.appendChild(campo("Descripción", input("text", "campo__control fila__texto fila--ancha", ev.texto || "", "Descripción")));
+    f.appendChild(campo("Descripción (máx. 300)", textareaLim("campo__control fila__texto fila--ancha", ev.texto || "", "Descripción", 300)));
     f.appendChild(campo("Lugar", input("text", "campo__control fila__lugar fila--ancha", ev.lugar || "", "Espacio vecinal Acalencá, Salobreña")));
     f.appendChild(botonQuitar());
     return f;
@@ -198,6 +222,7 @@
     var proximos = [];
     cont.querySelectorAll(".fila").forEach(function (f) {
       var fecha = f.querySelector(".fila__fecha").value;
+      var fechaFin = f.querySelector(".fila__fechaFin").value;
       var hora = f.querySelector(".fila__hora").value;
       var horaFin = f.querySelector(".fila__horaFin").value;
       var titulo = f.querySelector(".fila__titulo").value;
@@ -205,7 +230,7 @@
       var texto = f.querySelector(".fila__texto").value;
       var lugar = f.querySelector(".fila__lugar").value;
       if (fecha || titulo) {
-        proximos.push({ fecha: fecha, hora: hora, horaFin: horaFin, titulo: titulo, etiqueta: etiqueta, texto: texto, lugar: lugar });
+        proximos.push({ fecha: fecha, fechaFin: fechaFin, hora: hora, horaFin: horaFin, titulo: titulo, etiqueta: etiqueta, texto: texto, lugar: lugar });
       }
     });
     return { viernes: viernes, proximos: proximos };
@@ -230,7 +255,7 @@
     f.appendChild(campo("Título", input("text", "campo__control fila__titulo fila--ancha", n.titulo || "", "Título")));
     f.appendChild(campo("Categoría", input("text", "campo__control fila__categoria", n.categoria || "", "Lebeche, Barrioteca, Apps…")));
     f.appendChild(campo("Fecha", input("date", "campo__control fila__fecha", n.fecha || "")));
-    f.appendChild(campo("Texto", input("text", "campo__control fila__texto fila--ancha", n.texto || "", "Texto")));
+    f.appendChild(campo("Texto (máx. 600)", textareaLim("campo__control fila__texto fila--ancha", n.texto || "", "Texto", 600)));
 
     var chk = input("checkbox", "fila__destacada", null);
     chk.checked = !!n.destacada;
@@ -276,7 +301,7 @@
     var f = fila();
     f.appendChild(campo("Nombre", input("text", "campo__control fila__nombre", a.nombre || "", "Nombre")));
     f.appendChild(campo("Emoji", input("text", "campo__control fila__emoji", a.emoji || "", "📚")));
-    f.appendChild(campo("Descripción", input("text", "campo__control fila__desc fila--ancha", a.descripcion || "", "Descripción")));
+    f.appendChild(campo("Descripción (máx. 300)", textareaLim("campo__control fila__desc fila--ancha", a.descripcion || "", "Descripción", 300)));
     f.appendChild(campo("Estado", select("campo__control fila__estado", ["activa", "proximamente"], a.estado || "proximamente")));
     f.appendChild(campo("URL (solo si está activa)", input("text", "campo__control fila__url", a.url || "", "https://…")));
     f.appendChild(campo("Etiquetas (separadas por coma)", input("text", "campo__control fila__etiquetas fila--ancha", (a.etiquetas || []).join(", "), "Web, Android, iPhone/iPad")));
@@ -379,6 +404,181 @@
         nota: cont.querySelector(".datos-nota").value
       },
       contacto: contacto
+    };
+  }
+
+  // ---- Textos de la web (contenido) ----
+  function seccionTexto(cont, key, s) {
+    s = s || {};
+    cont.appendChild(h("div", "seccion", key.charAt(0).toUpperCase() + key.slice(1)));
+    cont.appendChild(campo("Etiqueta", input("text", "campo__control c-" + key + "-etiqueta", s.etiqueta || "", "La asociación")));
+    cont.appendChild(campo("Título", input("text", "campo__control c-" + key + "-titulo", s.titulo || "", "Un proyecto")));
+    cont.appendChild(campo("Palabra/s destacadas (en cursiva)", input("text", "campo__control c-" + key + "-em", s.em || "", "de barrio")));
+    cont.appendChild(campo("Introducción (máx. 300)", textareaLim("campo__control c-" + key + "-intro", s.intro || "", "", 300)));
+  }
+
+  function filaTarjeta(t) {
+    t = t || {};
+    var f = fila();
+    f.appendChild(campo("Icono (emoji)", input("text", "campo__control fila__icono", t.icono || "", "🏘️")));
+    f.appendChild(campo("Título", input("text", "campo__control fila__titulo", t.titulo || "", "Vecinal y cercana")));
+    f.appendChild(campo("Texto (máx. 200)", textareaLim("campo__control fila__texto fila--ancha", t.texto || "", "", 200)));
+    f.appendChild(botonQuitar());
+    return f;
+  }
+
+  function filaPaso(p) {
+    p = p || {};
+    var f = fila();
+    f.appendChild(campo("Título", input("text", "campo__control fila__titulo", p.titulo || "", "Hazte socia")));
+    f.appendChild(campo("Texto (máx. 200)", textareaLim("campo__control fila__texto fila--ancha", p.texto || "", "", 200)));
+    f.appendChild(botonQuitar());
+    return f;
+  }
+
+  function filaParrafo(p) {
+    var f = fila();
+    f.appendChild(campo("Párrafo (máx. 300)", textareaLim("campo__control fila__texto fila--ancha", p || "", "", 300)));
+    f.appendChild(botonQuitar());
+    return f;
+  }
+
+  function renderContenido() {
+    var c = datos.contenido;
+    var cont = document.getElementById("form-contenido");
+    cont.innerHTML = "";
+
+    cont.appendChild(h("div", "seccion", "Portada (hero)"));
+    cont.appendChild(campo("Línea superior", input("text", "campo__control c-hero-sobre", (c.hero || {}).sobre || "", "Asociación cultural…")));
+    cont.appendChild(campo("Lema", input("text", "campo__control c-hero-lema", (c.hero || {}).lema || "", "Cultura, barrio y memoria")));
+    cont.appendChild(campo("Texto (máx. 300)", textareaLim("campo__control c-hero-texto", (c.hero || {}).texto || "", "", 300)));
+
+    seccionTexto(cont, "asociacion", c.asociacion);
+    var tarj = h("div", "editor");
+    ((c.asociacion && c.asociacion.tarjetas) || []).forEach(function (t) { tarj.appendChild(filaTarjeta(t)); });
+    cont.appendChild(tarj);
+    var btarj = h("button", "btn btn--anadir", "＋ Añadir tarjeta");
+    btarj.type = "button";
+    btarj.addEventListener("click", function () { tarj.appendChild(filaTarjeta({})); });
+    cont.appendChild(btarj);
+
+    seccionTexto(cont, "programacion", c.programacion);
+    seccionTexto(cont, "noticias", c.noticias);
+    seccionTexto(cont, "apps", c.apps);
+    seccionTexto(cont, "ubicacion", c.ubicacion);
+    seccionTexto(cont, "contacto", c.contacto);
+
+    seccionTexto(cont, "barrioteca", c.barrioteca);
+    var pasos = h("div", "editor");
+    ((c.barrioteca && c.barrioteca.pasos) || []).forEach(function (p) { pasos.appendChild(filaPaso(p)); });
+    cont.appendChild(pasos);
+    var bpaso = h("button", "btn btn--anadir", "＋ Añadir paso");
+    bpaso.type = "button";
+    bpaso.addEventListener("click", function () { pasos.appendChild(filaPaso({})); });
+    cont.appendChild(bpaso);
+
+    var inst = (c.barrioteca && c.barrioteca.instalacion) || {};
+    cont.appendChild(h("div", "seccion", "Cómo tenerla en el móvil"));
+    cont.appendChild(campo("Título", input("text", "campo__control c-inst-titulo", inst.titulo || "", "Cómo tenerla en el móvil")));
+    var parrafos = h("div", "editor");
+    (inst.parrafos || []).forEach(function (p) { parrafos.appendChild(filaParrafo(p)); });
+    cont.appendChild(parrafos);
+    var bpar = h("button", "btn btn--anadir", "＋ Añadir párrafo");
+    bpar.type = "button";
+    bpar.addEventListener("click", function () { parrafos.appendChild(filaParrafo("")); });
+    cont.appendChild(bpar);
+
+    cont.appendChild(h("div", "seccion", "Pie de página"));
+    cont.appendChild(campo("Texto de marca (máx. 300)", textareaLim("campo__control c-pie-marca", (c.pie || {}).marca || "", "", 300)));
+    cont.appendChild(campo("Créditos", input("text", "campo__control c-pie-creditos", (c.pie || {}).creditos || "", "Proyecto impulsado por Lebeche.")));
+  }
+
+  function recogerSeccion(key) {
+    return {
+      etiqueta: document.querySelector(".c-" + key + "-etiqueta").value,
+      titulo: document.querySelector(".c-" + key + "-titulo").value,
+      em: document.querySelector(".c-" + key + "-em").value,
+      intro: document.querySelector(".c-" + key + "-intro").value
+    };
+  }
+
+  function recogerListas(cont, tipo) {
+    var out = [];
+    var orden = { tarjetas: 0, pasos: 1, parrafos: 2 };
+    var listas = cont.querySelectorAll(".editor");
+    var l = listas[orden[tipo]];
+    if (!l) return out;
+    l.querySelectorAll(".fila").forEach(function (f) {
+      if (tipo === "parrafos") {
+        var t = f.querySelector(".fila__texto").value;
+        if (t) out.push(t);
+      } else {
+        var titulo = f.querySelector(".fila__titulo").value;
+        var texto = f.querySelector(".fila__texto").value;
+        if (titulo || texto) {
+          out.push(tipo === "tarjetas"
+            ? { icono: f.querySelector(".fila__icono").value, titulo: titulo, texto: texto }
+            : { titulo: titulo, texto: texto });
+        }
+      }
+    });
+    return out;
+  }
+
+  function recogerContenido() {
+    var cont = document.getElementById("form-contenido");
+    return {
+      hero: {
+        sobre: cont.querySelector(".c-hero-sobre").value,
+        lema: cont.querySelector(".c-hero-lema").value,
+        texto: cont.querySelector(".c-hero-texto").value
+      },
+      asociacion: Object.assign(recogerSeccion("asociacion"), { tarjetas: recogerListas(cont, "tarjetas") }),
+      programacion: recogerSeccion("programacion"),
+      noticias: recogerSeccion("noticias"),
+      apps: recogerSeccion("apps"),
+      ubicacion: recogerSeccion("ubicacion"),
+      contacto: recogerSeccion("contacto"),
+      barrioteca: Object.assign(recogerSeccion("barrioteca"), {
+        pasos: recogerListas(cont, "pasos"),
+        instalacion: {
+          titulo: cont.querySelector(".c-inst-titulo").value,
+          parrafos: recogerListas(cont, "parrafos")
+        }
+      }),
+      pie: {
+        marca: cont.querySelector(".c-pie-marca").value,
+        creditos: cont.querySelector(".c-pie-creditos").value
+      }
+    };
+  }
+
+  // ---- Mantenimiento ----
+  function renderMantenimiento() {
+    var m = datos.mantenimiento;
+    var cont = document.getElementById("form-mantenimiento");
+    cont.innerHTML = "";
+
+    var chk = input("checkbox", "mant-activo", null);
+    chk.checked = !!m.activo;
+    var lab = h("label", "campo__check", "");
+    lab.appendChild(chk);
+    lab.appendChild(h("span", "", " Activar mantenimiento (bloquea web, Barrioteca y Nextcloud)"));
+    cont.appendChild(lab);
+
+    cont.appendChild(campo("Título del aviso", input("text", "campo__control mant-titulo", m.titulo || "", "Estamos haciendo mejoras…")));
+    cont.appendChild(campo("Mensaje (máx. 600)", textareaLim("campo__control mant-mensaje", m.mensaje || "", "Volveremos en un rato. ¡Gracias por la paciencia!", 600)));
+
+    var estado = h("p", "admin__nota", "Guardar con el interruptor activado bloquea los servicios; al desactivarlo y guardar, se restablecen.");
+    cont.appendChild(estado);
+  }
+
+  function recogerMantenimiento() {
+    var cont = document.getElementById("form-mantenimiento");
+    return {
+      activo: cont.querySelector(".mant-activo").checked,
+      titulo: cont.querySelector(".mant-titulo").value,
+      mensaje: cont.querySelector(".mant-mensaje").value
     };
   }
 

@@ -87,3 +87,15 @@ textarea.campo__control{min-height:84px;resize:vertical}
 .admin__estado.error{background:var(--rojo)}
 
 .seccion{font-size:1rem;font-weight:800;margin:24px 0 8px;color:var(--azul-profundo);text-transform:uppercase;letter-spacing:.5px}
+
+/* ---- Textareas grandes con contador ---- */
+.campo__env { display: flex; flex-direction: column; gap: 4px; width: 100%; }
+.campo__textarea {
+  min-height: 96px;
+  resize: vertical;
+  font-family: inherit;
+  line-height: 1.5;
+  padding: 10px 12px;
+}
+.campo__contador { font-size: 0.75rem; color: #667; text-align: right; }
+.campo__check input[type="checkbox"] { width: auto; }
