@@ -47,6 +47,14 @@ function lebeche_log($texto) {
   @file_put_contents($dir . 'sync.log', date('c') . ' ' . $texto . "\n", FILE_APPEND);
 }
 
+// Mantenimiento: además de la sesión del panel, exige una segunda contraseña.
+if ($tipo === 'mantenimiento') {
+  $clave = isset($_POST['clave_mant']) ? (string)$_POST['clave_mant'] : '';
+  if (!defined('MANT_CLAVE_HASH') || $clave === '' || !password_verify($clave, MANT_CLAVE_HASH)) {
+    lebeche_error(403, 'Clave de mantenimiento incorrecta');
+  }
+}
+
 if ($tipo === 'noticias' && is_array($decoded)) {
     foreach ($decoded as $i => $n) {
         if (empty($n['fecha'])) lebeche_error(400, 'No se guardó: la noticia ' . ($i + 1) . ' no tiene fecha.');

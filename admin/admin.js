@@ -109,11 +109,14 @@
     estado._t = setTimeout(function () { el.className = "admin__estado"; el.textContent = ""; }, 3500);
   }
 
-  function guardar(tipo, data) {
+  function guardar(tipo, data, extra) {
     var fd = new FormData();
     fd.append("csrf", csrf);
     fd.append("tipo", tipo);
     fd.append("data", JSON.stringify(data));
+    if (extra) {
+      Object.keys(extra).forEach(function (k) { fd.append(k, extra[k]); });
+    }
     fetch("guardar.php", { method: "POST", body: fd })
       .then(function (r) { return r.text().then(function (t) { return { ok: r.ok, texto: t }; }); })
       .then(function (res) { estado(res.ok ? "Guardado correctamente" : ("Error: " + res.texto), res.ok); })
@@ -140,13 +143,22 @@
         return;
       }
       var data = null;
+      var extra = null;
       if (tipo === "programacion") data = recogerProgramacion();
       else if (tipo === "noticias") data = recogerNoticias();
       else if (tipo === "apps") data = recogerApps();
       else if (tipo === "datos") data = recogerDatos();
       else if (tipo === "contenido") data = recogerContenido();
-      else if (tipo === "mantenimiento") data = recogerMantenimiento();
-      if (data !== null) guardar(tipo, data);
+      else if (tipo === "mantenimiento") {
+        var clave = prompt("Contraseña de mantenimiento:");
+        if (clave === null || clave === "") {
+          estado("No se guardó: falta la contraseña de mantenimiento", false);
+          return;
+        }
+        data = recogerMantenimiento();
+        extra = { clave_mant: clave };
+      }
+      if (data !== null) guardar(tipo, data, extra);
     });
   });
 
@@ -569,7 +581,7 @@
     cont.appendChild(campo("Título del aviso", input("text", "campo__control mant-titulo", m.titulo || "", "Estamos haciendo mejoras…")));
     cont.appendChild(campo("Mensaje (máx. 600)", textareaLim("campo__control mant-mensaje", m.mensaje || "", "Volveremos en un rato. ¡Gracias por la paciencia!", 600)));
 
-    var estado = h("p", "admin__nota", "Guardar con el interruptor activado bloquea los servicios; al desactivarlo y guardar, se restablecen.");
+    var estado = h("p", "admin__nota", "Guardar con el interruptor activado bloquea la web, la Barrioteca y Nextcloud; al desactivarlo y guardar, se restablecen. Para activar o desactivar se pedirá una contraseña adicional.");
     cont.appendChild(estado);
   }
 

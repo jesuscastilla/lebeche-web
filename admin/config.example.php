@@ -24,3 +24,8 @@ define('NC_CALENDAR_URL', 'https://nube.corrientelebeche.es/remote.php/dav/calen
 // ---- Modo mantenimiento (script del NAS que activa/desactiva Nextcloud) ----
 // Script: /usr/local/bin/lebeche-mantenimiento.sh  (requiere sudoers NOPASSWD para el usuario web)
 define('MANT_SCRIPT', '/usr/local/bin/lebeche-mantenimiento.sh');
+
+// ---- Contraseña adicional del interruptor de mantenimiento ----
+// Hash bcrypt de la contraseña (generar con: php -r "echo password_hash('clave', PASSWORD_DEFAULT);")
+// Valor de ejemplo: hash de "toor". En producción, pon aquí tu propio hash.
+define('MANT_CLAVE_HASH', '$2y$10$8zXtipWsWnJOEBpwNyC5Y.p2sOTNvVh.RdhKynVJVKFseSpOLx2y2');

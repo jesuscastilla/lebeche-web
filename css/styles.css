@@ -245,3 +245,5 @@ h1,h2,h3,h4{font-family:var(--fuente-titulos);line-height:1.15;font-weight:700;c
 .mantenimiento h1 { color: #fff; font-size: 2rem; margin-bottom: 1rem; }
 .mantenimiento p { color: rgba(255, 255, 255, 0.85); font-size: 1.05rem; line-height: 1.6; }
 body.mantenimiento--activo { overflow: hidden; }
+/* El atributo hidden debe ganar a display:flex; si no, el overlay nunca se oculta */
+.mantenimiento[hidden] { display: none !important; }
