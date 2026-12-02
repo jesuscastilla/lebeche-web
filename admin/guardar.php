@@ -79,6 +79,19 @@ if (!@rename($tmp, $archivo)) {
 
 // ---- Acciones tras guardar ----
 
+// Programación → limpiar eventos vencidos antes de sincronizar
+if ($tipo === 'programacion') {
+    try {
+        require_once __DIR__ . '/inc/limpieza.php';
+        $limp = lebeche_limpiar_vencidos();
+        if (!empty($limp['borrados'])) {
+            lebeche_log('limpieza programacion: ' . json_encode($limp, JSON_UNESCAPED_UNICODE));
+        }
+    } catch (Throwable $e) {
+        lebeche_log('limpieza programacion ERROR: ' . $e->getMessage());
+    }
+}
+
 // Programación → sincronizar con el calendario de Nextcloud (web → Nextcloud)
 if ($tipo === 'programacion' && defined('NC_APP_TOKEN') && NC_APP_TOKEN !== '') {
   try {

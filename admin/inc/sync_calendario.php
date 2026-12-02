@@ -84,7 +84,7 @@ function lebeche_caldav_listar() {
     if ($code < 200 || $code >= 300) throw new RuntimeException('REPORT devolvio ' . $code);
 
     $sx = @simplexml_load_string($body);
-    if (!$sx) return [];
+    if ($sx === false) return [];
 
     $resultado = [];
     $ns = $sx->getNamespaces(true);
