@@ -526,21 +526,56 @@
       c.barrioteca.pasos.forEach(function (p, i) { pasos.appendChild(crearPaso(p, i)); });
     }
 
-    var inst = (c.barrioteca || {}).instalacion || {};
-    setText("instalacion-titulo", inst.titulo);
-    var pars = document.getElementById("parrafos-instalacion");
-    if (pars && inst.parrafos) {
-      pars.innerHTML = "";
-      inst.parrafos.forEach(function (p) {
-        var el = crear("p", "");
-        el.textContent = p;
-        pars.appendChild(el);
-      });
-    }
+    // Secciones: ocultar/mostrar y añadir las extra
+    aplicarSecciones(c);
 
     var pie = c.pie || {};
     setText("pie-marca", pie.marca);
     setText("pie-creditos", pie.creditos);
+  }
+
+  // ---- Secciones visibles y secciones extra (personalizadas) ----
+  var SECCIONES_CORE = ["asociacion", "programacion", "noticias", "apps", "barrioteca", "ubicacion", "contacto"];
+
+  function aplicarSecciones(c) {
+    var secc = c.secciones || {};
+    var visibles = Array.isArray(secc.visibles) ? secc.visibles : SECCIONES_CORE;
+
+    SECCIONES_CORE.forEach(function (key) {
+      var visible = visibles.indexOf(key) !== -1;
+      var el = document.getElementById(key);
+      if (el) el.classList.toggle("seccion--oculta", !visible);
+      var nav = document.querySelector('a[href="#' + key + '"]');
+      if (nav) nav.style.display = visible ? "" : "none";
+    });
+
+    // Secciones extra: se insertan antes de "ubicación"
+    var ref = document.getElementById("ubicacion");
+    var extras = Array.isArray(secc.extras) ? secc.extras : [];
+    extras.forEach(function (ex, i) {
+      var sec = crear("section", "seccion");
+      sec.id = "seccion-extra-" + i;
+      var cont = crear("div", "contenedor");
+      var et = crear("p", "etiqueta");
+      et.textContent = ex.etiqueta || "";
+      var h2 = crear("h2", "titulo");
+      var span = crear("span", "");
+      span.textContent = ex.titulo || "";
+      h2.appendChild(span);
+      if (ex.em) {
+        h2.appendChild(document.createTextNode(" "));
+        var em = crear("em", "");
+        em.textContent = ex.em;
+        h2.appendChild(em);
+      }
+      var intro = crear("p", "intro");
+      intro.textContent = ex.intro || "";
+      cont.appendChild(et);
+      cont.appendChild(h2);
+      cont.appendChild(intro);
+      sec.appendChild(cont);
+      if (ref && ref.parentNode) ref.parentNode.insertBefore(sec, ref);
+    });
   }
 
   // ---- Mantenimiento ----

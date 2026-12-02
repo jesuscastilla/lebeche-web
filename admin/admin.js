@@ -80,7 +80,8 @@
   function vacioProgramacion() { return { viernes: { titulo: "", texto: "" }, proximos: [] }; }
   function vacioContenido() {
     return { hero: {}, asociacion: { tarjetas: [] }, programacion: {}, noticias: {}, apps: {},
-      barrioteca: { pasos: [], instalacion: { parrafos: [] } }, ubicacion: {}, contacto: {}, pie: {} };
+      barrioteca: { pasos: [] }, ubicacion: {}, contacto: {}, pie: {},
+      secciones: { visibles: ["asociacion", "programacion", "noticias", "apps", "barrioteca", "ubicacion", "contacto"], extras: [] } };
   }
 
   function cargar() {
@@ -448,9 +449,14 @@
     return f;
   }
 
-  function filaParrafo(p) {
+  function filaSeccionExtra(ex) {
+    ex = ex || {};
     var f = fila();
-    f.appendChild(campo("Párrafo (máx. 300)", textareaLim("campo__control fila__texto fila--ancha", p || "", "", 300)));
+    f.classList.add("fila--extra");
+    f.appendChild(campo("Etiqueta", input("text", "campo__control x-etiqueta", ex.etiqueta || "", "Nueva sección")));
+    f.appendChild(campo("Título", input("text", "campo__control x-titulo", ex.titulo || "", "Título")));
+    f.appendChild(campo("Palabra/s destacadas", input("text", "campo__control x-em", ex.em || "", "")));
+    f.appendChild(campo("Introducción (máx. 600)", textareaLim("campo__control x-intro fila--ancha", ex.intro || "", "", 600)));
     f.appendChild(botonQuitar());
     return f;
   }
@@ -489,16 +495,32 @@
     bpaso.addEventListener("click", function () { pasos.appendChild(filaPaso({})); });
     cont.appendChild(bpaso);
 
-    var inst = (c.barrioteca && c.barrioteca.instalacion) || {};
-    cont.appendChild(h("div", "seccion", "Cómo tenerla en el móvil"));
-    cont.appendChild(campo("Título", input("text", "campo__control c-inst-titulo", inst.titulo || "", "Cómo tenerla en el móvil")));
-    var parrafos = h("div", "editor");
-    (inst.parrafos || []).forEach(function (p) { parrafos.appendChild(filaParrafo(p)); });
-    cont.appendChild(parrafos);
-    var bpar = h("button", "btn btn--anadir", "＋ Añadir párrafo");
-    bpar.type = "button";
-    bpar.addEventListener("click", function () { parrafos.appendChild(filaParrafo("")); });
-    cont.appendChild(bpar);
+    // ---- Secciones de la web (mostrar / ocultar / añadir / quitar) ----
+    var secc = c.secciones || {};
+    var vis = Array.isArray(secc.visibles) ? secc.visibles : ["asociacion", "programacion", "noticias", "apps", "barrioteca", "ubicacion", "contacto"];
+
+    cont.appendChild(h("div", "seccion", "Secciones de la web · mostrar u ocultar"));
+    var visCont = h("div", "editor");
+    [["asociacion", "Asociación"], ["programacion", "Programación"], ["noticias", "Noticias"], ["apps", "Apps"], ["barrioteca", "Barrioteca"], ["ubicacion", "Ubicación"], ["contacto", "Contacto"]].forEach(function (par) {
+      var chk = input("checkbox", "s-visible-" + par[0], null);
+      chk.checked = vis.indexOf(par[0]) !== -1;
+      var lab = h("label", "campo__check", "");
+      lab.appendChild(chk);
+      lab.appendChild(h("span", "", " " + par[1]));
+      visCont.appendChild(lab);
+    });
+    cont.appendChild(visCont);
+    cont.appendChild(h("p", "admin__nota", "Las secciones desmarcadas no aparecen en la web (ni su enlace del menú)."));
+
+    cont.appendChild(h("div", "seccion", "Secciones extra · añadir o quitar"));
+    var extras = h("div", "editor");
+    (Array.isArray(secc.extras) ? secc.extras : []).forEach(function (ex) { extras.appendChild(filaSeccionExtra(ex)); });
+    cont.appendChild(extras);
+    var bext = h("button", "btn btn--anadir", "＋ Añadir sección");
+    bext.type = "button";
+    bext.addEventListener("click", function () { extras.appendChild(filaSeccionExtra({})); });
+    cont.appendChild(bext);
+    cont.appendChild(h("p", "admin__nota", "Las secciones extra aparecen entre la Barrioteca y la ubicación. Quítalas con el botón «Quitar» de cada una."));
 
     cont.appendChild(h("div", "seccion", "Pie de página"));
     cont.appendChild(campo("Texto de marca (máx. 300)", textareaLim("campo__control c-pie-marca", (c.pie || {}).marca || "", "", 300)));
@@ -516,22 +538,17 @@
 
   function recogerListas(cont, tipo) {
     var out = [];
-    var orden = { tarjetas: 0, pasos: 1, parrafos: 2 };
+    var orden = { tarjetas: 0, pasos: 1 };
     var listas = cont.querySelectorAll(".editor");
     var l = listas[orden[tipo]];
     if (!l) return out;
     l.querySelectorAll(".fila").forEach(function (f) {
-      if (tipo === "parrafos") {
-        var t = f.querySelector(".fila__texto").value;
-        if (t) out.push(t);
-      } else {
-        var titulo = f.querySelector(".fila__titulo").value;
-        var texto = f.querySelector(".fila__texto").value;
-        if (titulo || texto) {
-          out.push(tipo === "tarjetas"
-            ? { icono: f.querySelector(".fila__icono").value, titulo: titulo, texto: texto }
-            : { titulo: titulo, texto: texto });
-        }
+      var titulo = f.querySelector(".fila__titulo").value;
+      var texto = f.querySelector(".fila__texto").value;
+      if (titulo || texto) {
+        out.push(tipo === "tarjetas"
+          ? { icono: f.querySelector(".fila__icono").value, titulo: titulo, texto: texto }
+          : { titulo: titulo, texto: texto });
       }
     });
     return out;
@@ -552,12 +569,25 @@
       ubicacion: recogerSeccion("ubicacion"),
       contacto: recogerSeccion("contacto"),
       barrioteca: Object.assign(recogerSeccion("barrioteca"), {
-        pasos: recogerListas(cont, "pasos"),
-        instalacion: {
-          titulo: cont.querySelector(".c-inst-titulo").value,
-          parrafos: recogerListas(cont, "parrafos")
-        }
+        pasos: recogerListas(cont, "pasos")
       }),
+      secciones: (function () {
+        var visibles = ["asociacion", "programacion", "noticias", "apps", "barrioteca", "ubicacion", "contacto"].filter(function (k) {
+          var chk = cont.querySelector(".s-visible-" + k);
+          return chk && chk.checked;
+        });
+        var extras = [];
+        cont.querySelectorAll(".fila--extra").forEach(function (f) {
+          var ex = {
+            etiqueta: f.querySelector(".x-etiqueta").value,
+            titulo: f.querySelector(".x-titulo").value,
+            em: f.querySelector(".x-em").value,
+            intro: f.querySelector(".x-intro").value
+          };
+          if (ex.etiqueta || ex.titulo || ex.intro) extras.push(ex);
+        });
+        return { visibles: visibles, extras: extras };
+      })(),
       pie: {
         marca: cont.querySelector(".c-pie-marca").value,
         creditos: cont.querySelector(".c-pie-creditos").value

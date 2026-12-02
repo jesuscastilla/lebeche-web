@@ -247,3 +247,5 @@ h1,h2,h3,h4{font-family:var(--fuente-titulos);line-height:1.15;font-weight:700;c
 body.mantenimiento--activo { overflow: hidden; }
 /* El atributo hidden debe ganar a display:flex; si no, el overlay nunca se oculta */
 .mantenimiento[hidden] { display: none !important; }
+/* Secciones ocultas desde el panel (mostrar / ocultar) */
+.seccion--oculta { display: none !important; }

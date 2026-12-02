@@ -68,6 +68,21 @@ if ($tipo === 'programacion' && is_array($decoded) && !empty($decoded['proximos'
         if (isset($e['titulo']) && mb_strlen($e['titulo']) > 140) lebeche_error(400, 'No se guardó: el evento ' . ($i + 1) . ' tiene un título demasiado largo.');
     }
 }
+if ($tipo === 'contenido' && is_array($decoded)) {
+    $secc = isset($decoded['secciones']) && is_array($decoded['secciones']) ? $decoded['secciones'] : [];
+    $permitidas = ['asociacion', 'programacion', 'noticias', 'apps', 'barrioteca', 'ubicacion', 'contacto'];
+    $visibles = isset($secc['visibles']) && is_array($secc['visibles']) ? $secc['visibles'] : $permitidas;
+    foreach ($visibles as $v) {
+        if (!in_array($v, $permitidas, true)) lebeche_error(400, 'No se guardó: sección visible desconocida.');
+    }
+    $extras = isset($secc['extras']) && is_array($secc['extras']) ? $secc['extras'] : [];
+    if (count($extras) > 12) lebeche_error(400, 'No se guardó: demasiadas secciones extra (máximo 12).');
+    foreach ($extras as $i => $ex) {
+        if (isset($ex['titulo']) && mb_strlen($ex['titulo']) > 140) lebeche_error(400, 'No se guardó: la sección extra ' . ($i + 1) . ' tiene un título demasiado largo.');
+        if (isset($ex['etiqueta']) && mb_strlen($ex['etiqueta']) > 60) lebeche_error(400, 'No se guardó: la etiqueta de la sección extra ' . ($i + 1) . ' es demasiado larga.');
+        if (isset($ex['intro']) && mb_strlen($ex['intro']) > 600) lebeche_error(400, 'No se guardó: la sección extra ' . ($i + 1) . ' supera los 600 caracteres.');
+    }
+}
 
 if (!is_dir(DATA_DIR)) {
   @mkdir(DATA_DIR, 0775, true);

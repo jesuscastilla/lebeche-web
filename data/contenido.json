@@ -44,15 +44,7 @@
             { "titulo": "Llévate un libro", "texto": "Escanea el código de barras del libro con la cámara y el préstamo queda registrado." },
             { "titulo": "Devuélvelo", "texto": "Al terminar, escanea de nuevo el mismo código y el libro vuelve a estar disponible." },
             { "titulo": "Consulta el catálogo", "texto": "Busca libros por título, autora o ISBN y mira cuáles están disponibles." }
-        ],
-        "instalacion": {
-            "titulo": "Cómo tenerla en el móvil",
-            "parrafos": [
-                "Android: abre Google Play, busca «Barrioteca Acalencá» y pulsa «Instalar».",
-                "iPhone / iPad: abre la web en Safari y toca Compartir → «Añadir a pantalla de inicio».",
-                "Navegador: también puedes usarla desde la web sin instalar nada, aunque recomendamos que uses la app oficial para tu dispositivo."
-            ]
-        }
+        ]
     },
     "ubicacion": {
         "etiqueta": "Ubicación",
@@ -69,5 +61,9 @@
     "pie": {
         "marca": "Lebeche es una asociación cultural y vecinal de Salobreña (Granada). Cultura, barrio y memoria compartida.",
         "creditos": "Proyecto impulsado por Lebeche."
+    },
+    "secciones": {
+        "visibles": ["asociacion", "programacion", "noticias", "apps", "barrioteca", "ubicacion", "contacto"],
+        "extras": []
     }
 }
