@@ -317,6 +317,8 @@
     f.appendChild(campo("Descripción (máx. 300)", textareaLim("campo__control fila__desc fila--ancha", a.descripcion || "", "Descripción", 300)));
     f.appendChild(campo("Estado", select("campo__control fila__estado", ["activa", "proximamente"], a.estado || "proximamente")));
     f.appendChild(campo("URL (solo si está activa)", input("text", "campo__control fila__url", a.url || "", "https://…")));
+    f.appendChild(campo("Texto del botón (solo si está activa)", input("text", "campo__control fila__boton", a.boton || "", "Usar la aplicación ↗")));
+    f.appendChild(campo("Aviso (solo si no está activa)", input("text", "campo__control fila__aviso", a.aviso || "", "En preparación")));
     f.appendChild(campo("Etiquetas (separadas por coma)", input("text", "campo__control fila__etiquetas fila--ancha", (a.etiquetas || []).join(", "), "Web, Android, iPhone/iPad")));
     f.appendChild(botonQuitar());
     return f;
@@ -335,6 +337,8 @@
         descripcion: f.querySelector(".fila__desc").value,
         estado: f.querySelector(".fila__estado").value,
         url: f.querySelector(".fila__url").value,
+        boton: f.querySelector(".fila__boton").value,
+        aviso: f.querySelector(".fila__aviso").value,
         etiquetas: etiquetas
       });
     });

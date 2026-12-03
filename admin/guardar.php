@@ -68,6 +68,13 @@ if ($tipo === 'programacion' && is_array($decoded) && !empty($decoded['proximos'
         if (isset($e['titulo']) && mb_strlen($e['titulo']) > 140) lebeche_error(400, 'No se guardó: el evento ' . ($i + 1) . ' tiene un título demasiado largo.');
     }
 }
+if ($tipo === 'apps' && is_array($decoded)) {
+    foreach ($decoded as $i => $a) {
+        if (isset($a['descripcion']) && mb_strlen($a['descripcion']) > 300) lebeche_error(400, 'No se guardó: el proyecto ' . ($i + 1) . ' supera los 300 caracteres.');
+        if (isset($a['boton']) && mb_strlen($a['boton']) > 60) lebeche_error(400, 'No se guardó: el texto del botón del proyecto ' . ($i + 1) . ' es demasiado largo.');
+        if (isset($a['aviso']) && mb_strlen($a['aviso']) > 60) lebeche_error(400, 'No se guardó: el aviso del proyecto ' . ($i + 1) . ' es demasiado largo.');
+    }
+}
 if ($tipo === 'contenido' && is_array($decoded)) {
     $secc = isset($decoded['secciones']) && is_array($decoded['secciones']) ? $decoded['secciones'] : [];
     $permitidas = ['asociacion', 'programacion', 'noticias', 'apps', 'barrioteca', 'ubicacion', 'contacto'];

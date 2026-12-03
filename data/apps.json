@@ -1,18 +1,29 @@
 [
   {
-    "nombre": "Barrioteca Acalencá",
-    "emoji": "📚",
-    "descripcion": "La biblioteca vecinal autogestionada: consulta el catálogo, llévate libros en préstamo y devuélvelos escaneando su código con el móvil.",
+    "nombre": "Centro Social Acalencá",
+    "emoji": "🏘️",
+    "descripcion": "Espacio vecinal autogestionado en el pueblo con aperturas semanales los viernes, talleres, reuniones con el vecindario, proyecciones y encuentros abiertos.",
     "estado": "activa",
-    "url": "https://www.corrientelebeche.es/barrioteca/",
-    "etiquetas": ["Web", "Android", "iPhone/iPad"]
+    "url": "#ubicacion",
+    "boton": "Cómo llegar ↓",
+    "etiquetas": ["Acalencá", "Viernes abiertos"]
   },
   {
-    "nombre": "Archivo multimedia",
-    "emoji": "🖼️",
-    "descripcion": "Fotos, carteles y documentos de la asociación, disponibles para las vecinas. En preparación.",
+    "nombre": "Barrioteca Acalencá",
+    "emoji": "📚",
+    "descripcion": "Nuestra biblioteca vecinal autogestionada: consulta el catálogo, llévate libros en préstamo y devuélvelos fácilmente desde el móvil o la web.",
+    "estado": "activa",
+    "url": "https://www.corrientelebeche.es/barrioteca/",
+    "boton": "Abrir la Barrioteca ↗",
+    "etiquetas": ["Cultura libre", "Web", "Android", "iPhone/iPad"]
+  },
+  {
+    "nombre": "Economato cooperativo",
+    "emoji": "🧺",
+    "descripcion": "Proyecto de la Cuadrilla de Soberanía Alimentaria para crear un espacio cooperativo de provisión local y sostenible en el Casco Antiguo de Salobreña.",
     "estado": "proximamente",
     "url": "",
-    "etiquetas": []
+    "aviso": "En desarrollo",
+    "etiquetas": ["Soberanía alimentaria", "Casco Antiguo"]
   }
 ]

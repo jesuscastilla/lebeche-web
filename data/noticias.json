@@ -1,23 +1,23 @@
 [
   {
-    "titulo": "Estrenamos la nueva web de Lebeche",
-    "categoria": "Lebeche",
+    "titulo": "Impulsamos el Economato cooperativo del Casco Antiguo",
+    "categoria": "Soberanía alimentaria",
     "fecha": "2026-09-10",
-    "texto": "A partir de ahora, las novedades, la ubicación y el contacto de la asociación están en un único sitio, fácil de consultar desde el móvil.",
+    "texto": "Desde la Cuadrilla de Soberanía Alimentaria seguimos dando forma a un supermercado cooperativo gestionado desde el pueblo, pensado para fortalecer la comunidad y ofrecer ventajas a nuestras morralleras.",
     "destacada": true
+  },
+  {
+    "titulo": "Asambleas abiertas y comisiones en marcha",
+    "categoria": "Lebeche",
+    "fecha": "2026-09-09",
+    "texto": "Artística y Redes, Acalencá y Logística, Cuidados y Cariñitos, y la Comisión Raíz siguen abiertas a nuevas incorporaciones. Ven a una asamblea y suma tu granito de arena.",
+    "destacada": false
   },
   {
     "titulo": "Ya puedes llevarte un libro de la Barrioteca Acalencá",
     "categoria": "Barrioteca",
     "fecha": "2026-08-28",
-    "texto": "La biblioteca vecinal está en marcha: hazte socia, escanea un libro con el móvil y llévatelo en préstamo. Disponible en web, Android e iPhone.",
-    "destacada": false
-  },
-  {
-    "titulo": "Archivo multimedia, próximamente",
-    "categoria": "Apps",
-    "fecha": "2026-09-09",
-    "texto": "Pronto podrás ver los avisos de la asociación y acceder a fotos, carteles y documentos desde el móvil.",
+    "texto": "Nuestra biblioteca vecinal autogestionada está en marcha en el espacio Acalencá: consulta el catálogo y llévate libros en préstamo con tu número de socia.",
     "destacada": false
   }
 ]

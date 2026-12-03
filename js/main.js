@@ -135,13 +135,15 @@
     if (app.estado === "activa" && app.url) {
       var enlace = crear("a", "boton boton--app");
       enlace.href = app.url;
-      enlace.target = "_blank";
-      enlace.rel = "noopener";
-      enlace.textContent = "Usar la aplicación ↗";
+      if (app.url.indexOf("#") !== 0) {
+        enlace.target = "_blank";
+        enlace.rel = "noopener";
+      }
+      enlace.textContent = app.boton || "Usar la aplicación ↗";
       pie.appendChild(enlace);
     } else {
       var aviso = crear("span", "app__aviso");
-      aviso.textContent = "En preparación";
+      aviso.textContent = app.aviso || "En preparación";
       pie.appendChild(aviso);
     }
 
@@ -592,6 +594,33 @@
       document.body.classList.remove("mantenimiento--activo");
     }
   }
+
+  // ---- Animaciones de aparición y cabecera compacta ----
+  (function () {
+    var elementos = document.querySelectorAll(".aparecer");
+    if ("IntersectionObserver" in window) {
+      var obs = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (en) {
+          if (en.isIntersecting) {
+            en.target.classList.add("visible");
+            obs.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      elementos.forEach(function (el) { obs.observe(el); });
+    } else {
+      elementos.forEach(function (el) { el.classList.add("visible"); });
+    }
+
+    var cabecera = document.getElementById("cabecera");
+    if (cabecera) {
+      var alScroll = function () {
+        cabecera.classList.toggle("compacta", window.scrollY > 40);
+      };
+      window.addEventListener("scroll", alScroll, { passive: true });
+      alScroll();
+    }
+  })();
 
   // ---- Carga de datos (JSON) con respaldo a los valores por defecto ----
   function cargar(tipo, porDefecto) {

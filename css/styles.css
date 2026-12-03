@@ -249,3 +249,9 @@ body.mantenimiento--activo { overflow: hidden; }
 .mantenimiento[hidden] { display: none !important; }
 /* Secciones ocultas desde el panel (mostrar / ocultar) */
 .seccion--oculta { display: none !important; }
+/* ---- Animaciones de aparición (solo con JS activo) ---- */
+html.js .aparecer { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+html.js .aparecer.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html.js .aparecer { opacity: 1; transform: none; transition: none; }
+}

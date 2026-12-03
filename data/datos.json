@@ -19,28 +19,21 @@
             "nombre": "Correo electrónico de la asociación",
             "valor": "monderas@corrientelebeche.es",
             "url": "mailto:monderas@corrientelebeche.es",
-            "desc": "Escríbenos un correo para cualquier consulta."
+            "desc": "Escríbenos un correo para cualquier consulta o propuesta."
         },
         {
             "icono": "📸",
             "nombre": "Instagram de la asociación",
             "valor": "@lebeche.cultura",
             "url": "https://www.instagram.com/lebeche.cultura/",
-            "desc": "Novedades y actividad de Lebeche."
+            "desc": "Novedades, convocatorias y actividad cultural de Lebeche."
         },
         {
             "icono": "🏘️",
             "nombre": "Espacio vecinal Acalencá",
             "valor": "@acalenca",
             "url": "https://www.instagram.com/acalenca/",
-            "desc": "Nuestro espacio vecinal, donde también vive la Barrioteca."
-        },
-        {
-            "icono": "📞",
-            "nombre": "Whatsapp de la asociación",
-            "valor": "+34 687 40 73 47",
-            "url": "https://api.whatsapp.com/send?phone=34687407347",
-            "desc": "¡Escríbenos por Whatsapp!"
+            "desc": "Nuestro espacio vecinal y centro social en Salobreña: talleres, cultura y la Barrioteca."
         }
     ]
 }
