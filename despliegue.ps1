@@ -45,6 +45,7 @@ $archivosTodo = @(
     "index.html",
     "css\styles.css",
     "js\apps.js",
+    "js\contenido.js",
     "js\datos.js",
     "js\main.js",
     "js\noticias.js",
@@ -66,13 +67,17 @@ $archivosTodo = @(
     "admin\estilos.css",
     "admin\guardar.php",
     "admin\index.php",
-    "admin\logout.php"
+    "admin\logout.php",
+    "admin\inc\limpieza.php",
+    "admin\inc\sync_calendario.php"
 )
 
 # Contenidos editables (solo con -ConDatos)
 $archivosDatos = @(
     "data\apps.json",
+    "data\contenido.json",
     "data\datos.json",
+    "data\mantenimiento.json",
     "data\noticias.json",
     "data\programacion.json"
 )
