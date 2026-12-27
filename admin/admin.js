@@ -80,8 +80,8 @@
   function vacioProgramacion() { return { viernes: { titulo: "", texto: "" }, proximos: [] }; }
   function vacioContenido() {
     return { hero: {}, asociacion: { tarjetas: [] }, programacion: {}, noticias: {}, apps: {},
-      barrioteca: { pasos: [] }, diplotech: { puntos: [], boton: {} }, ubicacion: {}, contacto: {}, pie: {},
-      secciones: { visibles: ["asociacion", "programacion", "noticias", "apps", "barrioteca", "diplotech", "ubicacion", "contacto"], extras: [] } };
+      barrioteca: { pasos: [] }, diplotech: { puntos: [], boton: {} }, haztesocia: {}, ubicacion: {}, contacto: {}, pie: {},
+      secciones: { visibles: ["asociacion", "programacion", "noticias", "apps", "barrioteca", "haztesocia", "diplotech", "ubicacion", "contacto"], extras: [] } };
   }
 
   function cargar() {
@@ -516,13 +516,16 @@
     cont.appendChild(campo("URL del botón (https://…)", input("text", "campo__control c-diplotech-boton-url", (dt.boton || {}).url || "", "https://diplotech.es/")));
     cont.appendChild(campo("Nota al pie (máx. 140)", input("text", "campo__control c-diplotech-nota", dt.nota || "", "Servicio de Pelotxo (DiploTech) · …")));
 
+    // ---- Hazte socia (textos de la sección con el formulario) ----
+    seccionTexto(cont, "haztesocia", c.haztesocia || {});
+
     // ---- Secciones de la web (mostrar / ocultar / añadir / quitar) ----
     var secc = c.secciones || {};
-    var vis = Array.isArray(secc.visibles) ? secc.visibles : ["asociacion", "programacion", "noticias", "apps", "barrioteca", "diplotech", "ubicacion", "contacto"];
+    var vis = Array.isArray(secc.visibles) ? secc.visibles : ["asociacion", "programacion", "noticias", "apps", "barrioteca", "haztesocia", "diplotech", "ubicacion", "contacto"];
 
     cont.appendChild(h("div", "seccion", "Secciones de la web · mostrar u ocultar"));
     var visCont = h("div", "editor");
-    [["asociacion", "Asociación"], ["programacion", "Programación"], ["noticias", "Noticias"], ["apps", "Apps"], ["barrioteca", "Barrioteca"], ["diplotech", "DiploTech"], ["ubicacion", "Ubicación"], ["contacto", "Contacto"]].forEach(function (par) {
+    [["asociacion", "Asociación"], ["programacion", "Programación"], ["noticias", "Noticias"], ["apps", "Apps"], ["barrioteca", "Barrioteca"], ["haztesocia", "Hazte socia"], ["diplotech", "DiploTech"], ["ubicacion", "Ubicación"], ["contacto", "Contacto"]].forEach(function (par) {
       var chk = input("checkbox", "s-visible-" + par[0], null);
       chk.checked = vis.indexOf(par[0]) !== -1;
       var lab = h("label", "campo__check", "");
@@ -599,8 +602,9 @@
         },
         nota: cont.querySelector(".c-diplotech-nota").value
       }),
+      haztesocia: recogerSeccion("haztesocia"),
       secciones: (function () {
-        var visibles = ["asociacion", "programacion", "noticias", "apps", "barrioteca", "diplotech", "ubicacion", "contacto"].filter(function (k) {
+        var visibles = ["asociacion", "programacion", "noticias", "apps", "barrioteca", "haztesocia", "diplotech", "ubicacion", "contacto"].filter(function (k) {
           var chk = cont.querySelector(".s-visible-" + k);
           return chk && chk.checked;
         });

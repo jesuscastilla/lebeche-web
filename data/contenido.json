@@ -113,6 +113,12 @@
         },
         "nota": "Servicio de Pelotxo (DiploTech) · hola@diplotech.es · 644 707 327"
     },
+    "haztesocia": {
+        "etiqueta": "Súmate",
+        "titulo": "Hazte",
+        "em": "socia",
+        "intro": "Rellena este formulario y te daremos de alta en el libro de socias de la asociación. La cuota anual es desde 12 € (opcional si no puedes pagarla) y te contaremos cómo pagarla cuando te escribamos."
+    },
     "secciones": {
         "visibles": [
             "asociacion",
@@ -120,6 +126,7 @@
             "noticias",
             "apps",
             "barrioteca",
+            "haztesocia",
             "diplotech",
             "ubicacion",
             "contacto"

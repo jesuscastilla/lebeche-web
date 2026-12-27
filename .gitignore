@@ -6,6 +6,11 @@ desktop.ini
 # Logs y temporales
 *.log
 
+# Copias de seguridad locales y estado en vivo de la pasarela de altas
+backups/
+data/altas_socias.jsonl
+data/altas_rate.json
+
 # Editor
 .vscode/
 .idea/

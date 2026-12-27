@@ -537,6 +537,7 @@
     pintarSeccion(c, "contacto");
     pintarSeccion(c, "barrioteca");
     pintarSeccion(c, "diplotech");
+    pintarSeccion(c, "haztesocia");
 
     var pasos = document.getElementById("pasos-barrioteca");
     if (pasos && (c.barrioteca || {}).pasos) {
@@ -572,7 +573,7 @@
   }
 
   // ---- Secciones visibles y secciones extra (personalizadas) ----
-  var SECCIONES_CORE = ["asociacion", "programacion", "noticias", "apps", "barrioteca", "diplotech", "ubicacion", "contacto"];
+  var SECCIONES_CORE = ["asociacion", "programacion", "noticias", "apps", "barrioteca", "haztesocia", "diplotech", "ubicacion", "contacto"];
 
   function aplicarSecciones(c) {
     var secc = c.secciones || {};

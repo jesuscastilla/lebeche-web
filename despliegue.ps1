@@ -50,6 +50,7 @@ $archivosTodo = @(
     "js\main.js",
     "js\noticias.js",
     "js\programacion.js",
+    "js\socia.js",
     "assets\apple-touch-icon.png",
     "assets\favicon-32.png",
     "assets\lebeche-logo-azul.png",
@@ -69,7 +70,9 @@ $archivosTodo = @(
     "admin\index.php",
     "admin\logout.php",
     "admin\inc\limpieza.php",
-    "admin\inc\sync_calendario.php"
+    "admin\inc\sync_calendario.php",
+    "api\socia.php",
+    "api\lib\xlsx.php"
 )
 
 # Contenidos editables (solo con -ConDatos)

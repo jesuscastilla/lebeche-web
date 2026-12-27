@@ -45,6 +45,7 @@ window.CONTENIDO_LEBECHE = {
         "boton": { "texto": "Visitar DiploTech ↗", "url": "https://diplotech.es/" },
         "nota": "Servicio de Pelotxo (DiploTech) · hola@diplotech.es · 644 707 327"
     },
+    "haztesocia": { "etiqueta": "Súmate", "titulo": "Hazte", "em": "socia", "intro": "Rellena este formulario y te daremos de alta en el libro de socias de la asociación. La cuota anual es desde 12 € (opcional si no puedes pagarla) y te contaremos cómo pagarla cuando te escribamos." },
     "ubicacion": { "etiqueta": "Ubicación", "titulo": "Dónde", "em": "estamos", "intro": "Nuestra sede y punto de encuentro está en el centro social y espacio vecinal Acalencá, en Salobreña: un lugar abierto para actividades, talleres, asambleas y la Barrioteca." },
     "contacto": { "etiqueta": "Contacto", "titulo": "Habla con", "em": "nosotras", "intro": "Si quieres hacerte morrallera, proponer una actividad cultural o sumarte a una comisión, escríbenos o pásate por Acalencá. Estaremos encantadas de recibirte." },
     "pie": {
@@ -52,7 +53,7 @@ window.CONTENIDO_LEBECHE = {
         "creditos": "Asociación Cultural y Vecinal Lebeche. Web libre mantenida desde la Comisión Raíz."
     },
     "secciones": {
-        "visibles": ["asociacion", "programacion", "noticias", "apps", "barrioteca", "diplotech", "ubicacion", "contacto"],
+        "visibles": ["asociacion", "programacion", "noticias", "apps", "barrioteca", "haztesocia", "diplotech", "ubicacion", "contacto"],
         "extras": []
     }
 };

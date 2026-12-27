@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/styles.css?v=6">
+  <link rel="stylesheet" href="css/styles.css?v=7">
   <script>document.documentElement.className += " js";</script>
 </head>
 
@@ -41,6 +41,7 @@
         <a href="#noticias">Noticias</a>
         <a href="#apps">Proyectos</a>
         <a href="#barrioteca">Participa</a>
+        <a href="#haztesocia">Hazte socia</a>
         <a href="#ubicacion">Ubicación</a>
         <a href="#contacto">Contacto</a>
       </nav>
@@ -147,7 +148,68 @@
 
         <div class="pasos" id="pasos-barrioteca"></div>
 
-        <a href="#contacto" class="boton boton--azul">Escríbenos para sumarte ↓</a>
+        <div class="barrioteca__cta">
+          <a href="#haztesocia" class="boton boton--ambar">Hazte socia ↓</a>
+          <a href="#contacto" class="boton boton--azul">Escríbenos para sumarte ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion aparecer" id="haztesocia">
+      <div class="contenedor">
+        <p class="etiqueta" id="etiqueta-haztesocia">Súmate</p>
+        <h2 class="titulo"><span id="titulo-haztesocia">Hazte</span> <em id="em-haztesocia">socia</em></h2>
+        <p class="intro" id="intro-haztesocia">Rellena este formulario y te daremos de alta en el libro de socias de la asociación. La cuota anual es desde 12 € (opcional si no puedes pagarla) y te contaremos cómo pagarla cuando te escribamos.</p>
+
+        <div class="socia">
+          <form class="socia__form" id="formSocia" novalidate>
+            <div class="socia__fila">
+              <label class="socia__campo">Nombre
+                <input type="text" name="nombre" required maxlength="60" autocomplete="given-name" placeholder="Tu nombre">
+              </label>
+              <label class="socia__campo">Apellidos
+                <input type="text" name="apellidos" required maxlength="80" autocomplete="family-name" placeholder="Tus apellidos">
+              </label>
+            </div>
+            <div class="socia__fila">
+              <label class="socia__campo">Correo electrónico
+                <input type="email" name="email" required maxlength="120" autocomplete="email" placeholder="tu@correo.es">
+              </label>
+              <label class="socia__campo">Teléfono
+                <input type="tel" name="tlfn" required maxlength="20" autocomplete="tel" placeholder="600 000 000">
+              </label>
+            </div>
+            <label class="socia__campo">Pronombre(s)
+              <select name="pronombre" required>
+                <option value="" selected>Elige…</option>
+                <option>Él</option>
+                <option>Ella</option>
+                <option>Elle</option>
+                <option>Otros</option>
+              </select>
+            </label>
+            <fieldset class="socia__grupo">
+              <legend>¿Te apetece colaborar? (opcional)</legend>
+              <label class="socia__check"><input type="checkbox" name="colaboracion" value="Difundir y compartir eventos"> Difundir y compartir eventos</label>
+              <label class="socia__check"><input type="checkbox" name="colaboracion" value="Voluntariado"> Voluntariado</label>
+              <label class="socia__check"><input type="checkbox" name="colaboracion" value="Coordinación"> Coordinación</label>
+              <label class="socia__check"><input type="checkbox" name="colaboracion" value="Donaciones"> Donaciones</label>
+            </fieldset>
+            <label class="socia__campo">¿Cómo nos has conocido? (opcional)
+              <input type="text" name="como" maxlength="120" placeholder="Instagram, una amiga, actividades…">
+            </label>
+            <label class="socia__check socia__consent">
+              <input type="checkbox" name="consent" required>
+              <span>Acepto que la <strong>Asociación Cultural y Vecinal Lebeche</strong> trate mis datos para gestionar mi condición de socia, conforme al RGPD (art. 6.1.a y 6.1.b). Puedo ejercer mis derechos de acceso, rectificación o supresión escribiendo a <a href="mailto:monderas@corrientelebeche.es">monderas@corrientelebeche.es</a>.</span>
+            </label>
+            <div class="socia__web" aria-hidden="true">
+              <label>No rellenar <input type="text" name="web" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <input type="hidden" name="ts" id="sociaTs">
+            <button type="submit" class="boton boton--ambar" id="sociaEnviar">Enviar mi alta</button>
+            <p class="socia__estado" id="sociaEstado" role="status" aria-live="polite"></p>
+          </form>
+        </div>
       </div>
     </section>
 
@@ -238,8 +300,9 @@
   <script src="js/apps.js"></script>
   <script src="js/noticias.js"></script>
   <script src="js/programacion.js"></script>
-  <script src="js/contenido.js?v=6"></script>
-  <script src="js/main.js?v=6"></script>
+  <script src="js/contenido.js?v=7"></script>
+  <script src="js/main.js?v=7"></script>
+  <script src="js/socia.js?v=7"></script>
 </body>
 
 </html>

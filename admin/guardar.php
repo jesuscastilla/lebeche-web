@@ -77,7 +77,7 @@ if ($tipo === 'apps' && is_array($decoded)) {
 }
 if ($tipo === 'contenido' && is_array($decoded)) {
     $secc = isset($decoded['secciones']) && is_array($decoded['secciones']) ? $decoded['secciones'] : [];
-    $permitidas = ['asociacion', 'programacion', 'noticias', 'apps', 'barrioteca', 'diplotech', 'ubicacion', 'contacto'];
+    $permitidas = ['asociacion', 'programacion', 'noticias', 'apps', 'barrioteca', 'haztesocia', 'diplotech', 'ubicacion', 'contacto'];
     $visibles = isset($secc['visibles']) && is_array($secc['visibles']) ? $secc['visibles'] : $permitidas;
     foreach ($visibles as $v) {
         if (!in_array($v, $permitidas, true)) lebeche_error(400, 'No se guardó: sección visible desconocida.');

@@ -30,6 +30,25 @@ disponible, usa esos valores.
 > **Credenciales:** el archivo `admin/config.php` (usuario y hash del panel) está en `.gitignore`
 > y no se sube a Git. Crea el tuyo a partir de `admin/config.example.php`.
 
+### Hazte socia (pasarela de altas al libro de socias)
+
+La sección **«Hazte socia»** de la web envía el formulario a `api/socia.php`, que valida,
+comprueba duplicados (correo/teléfono) y **añade la fila directamente al
+«LIBRO DE SOCIES.xlsx» de Nextcloud** por WebDAV (GET con ETag → PUT con `If-Match` y
+reintentos). La escritura del xlsx la hace `api/lib/xlsx.php` (ZipArchive + SimpleXML, sin
+dependencias) reescribiendo solo la hoja y conservando el resto del libro (estilos,
+hipervínculos, tema).
+
+- **Código de socia generado:** 3 primeras iniciales de Nombre + Apellidos + 3 últimos
+  dígitos del teléfono (p. ej. `JCL327`), sin guion; si colisiona, se amplía la inicial.
+- **Columnas nuevas** añadidas al libro (J–M): `Fecha de alta`, `Alta web`, `Colaboración`,
+  `Cómo nos conoce`.
+- **Correos:** aviso a `monderas@` y acuse a la nueva socia (SMTP Hostalia directo).
+- Credenciales en `admin/config.php` (`NC_SOCIAS_*`, `SMTP_SOCIAS_*`), fuera de Git;
+  placeholders en `admin/config.example.php`.
+- Registro de cada alta en `data/altas_socias.jsonl` y límite de 6 intentos/hora por IP
+  (`data/altas_rate.json`).
+
 ### Estructura
 
 ```
@@ -43,6 +62,7 @@ lebeche-web/
 ├── js/main.js                     # Menú móvil, carga de datos, render, animaciones
 ├── data/                          # ★ Contenidos editables (JSON) — se editan desde el panel
 ├── admin/                         # Panel Staff (PHP): login y edición visual
+├── api/                           # Pasarela «Hazte socia» (socia.php + lib/xlsx.php)
 ├── assets/                        # Logos y favicon
 └── docs/
     └── GUIA_NAS_SYNOLOGY_WEB_STATION.md   # Guía de despliegue en el NAS

@@ -157,6 +157,26 @@ h1,h2,h3,h4{font-family:var(--fuente-titulos);line-height:1.15;font-weight:700;c
 .destacado__nota{color:var(--azul-profundo);font-size:.9rem;font-weight:600;flex:1;min-width:220px}
 .destacado__nota[hidden]{display:none}
 
+/* Hazte socia (pasarela de altas) */
+.barrioteca__cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.socia{background:var(--blanco);border:1px solid var(--borde);border-radius:var(--radio-xl);padding:30px;box-shadow:var(--sombra-suave);max-width:780px}
+.socia__form{display:flex;flex-direction:column;gap:16px}
+.socia__fila{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.socia__campo{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:.95rem;color:var(--tinta)}
+.socia__campo input,.socia__campo select{font:inherit;font-weight:400;color:var(--tinta);background:var(--papel);border:1px solid var(--borde);border-radius:12px;padding:12px 14px;outline:none;max-width:100%}
+.socia__campo input:focus,.socia__campo select:focus{border-color:var(--azul-profundo);background:var(--blanco)}
+.socia__grupo{border:1px solid var(--borde);border-radius:var(--radio);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.socia__grupo legend{font-weight:800;font-size:.9rem;color:var(--azul-profundo);padding:0 8px}
+.socia__check{display:flex;align-items:flex-start;gap:10px;font-weight:400;font-size:.92rem;color:var(--tinta-suave);cursor:pointer}
+.socia__check input{margin-top:4px;width:16px;height:16px;accent-color:var(--azul-profundo);flex:none}
+.socia__consent{font-size:.88rem}
+.socia__consent a{color:var(--azul-profundo)}
+.socia__web{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
+.socia__estado{font-weight:600;font-size:.95rem;min-height:1.4em;color:var(--tinta-suave)}
+.socia__estado--ok{color:#2E7D4F}
+.socia__estado--error{color:#B3261E}
+.socia .boton{align-self:flex-start}
+
 /* Ubicación */
 .ubicacion{display:grid;grid-template-columns:.85fr 1.15fr;gap:26px;align-items:stretch}
 .ubicacion__datos{background:var(--blanco);border:1px solid var(--borde);border-radius:var(--radio-xl);padding:32px;box-shadow:var(--sombra-suave);display:flex;flex-direction:column;gap:12px}
@@ -224,6 +244,7 @@ h1,h2,h3,h4{font-family:var(--fuente-titulos);line-height:1.15;font-weight:700;c
   .columnas{grid-template-columns:1fr}
   .pasos{grid-template-columns:repeat(2,1fr)}
   .destacado__puntos{grid-template-columns:1fr}
+  .socia__fila{grid-template-columns:1fr}
   .ubicacion{grid-template-columns:1fr}
   .pie__interior{grid-template-columns:1fr;gap:24px}
 }
