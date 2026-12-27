@@ -80,8 +80,8 @@
   function vacioProgramacion() { return { viernes: { titulo: "", texto: "" }, proximos: [] }; }
   function vacioContenido() {
     return { hero: {}, asociacion: { tarjetas: [] }, programacion: {}, noticias: {}, apps: {},
-      barrioteca: { pasos: [] }, ubicacion: {}, contacto: {}, pie: {},
-      secciones: { visibles: ["asociacion", "programacion", "noticias", "apps", "barrioteca", "ubicacion", "contacto"], extras: [] } };
+      barrioteca: { pasos: [] }, diplotech: { puntos: [], boton: {} }, ubicacion: {}, contacto: {}, pie: {},
+      secciones: { visibles: ["asociacion", "programacion", "noticias", "apps", "barrioteca", "diplotech", "ubicacion", "contacto"], extras: [] } };
   }
 
   function cargar() {
@@ -477,6 +477,7 @@
 
     seccionTexto(cont, "asociacion", c.asociacion);
     var tarj = h("div", "editor");
+    tarj.id = "editor-tarjetas";
     ((c.asociacion && c.asociacion.tarjetas) || []).forEach(function (t) { tarj.appendChild(filaTarjeta(t)); });
     cont.appendChild(tarj);
     var btarj = h("button", "btn btn--anadir", "＋ Añadir tarjeta");
@@ -492,6 +493,7 @@
 
     seccionTexto(cont, "barrioteca", c.barrioteca);
     var pasos = h("div", "editor");
+    pasos.id = "editor-pasos";
     ((c.barrioteca && c.barrioteca.pasos) || []).forEach(function (p) { pasos.appendChild(filaPaso(p)); });
     cont.appendChild(pasos);
     var bpaso = h("button", "btn btn--anadir", "＋ Añadir paso");
@@ -499,13 +501,28 @@
     bpaso.addEventListener("click", function () { pasos.appendChild(filaPaso({})); });
     cont.appendChild(bpaso);
 
+    // ---- DiploTech (sección destacada con enlace) ----
+    var dt = c.diplotech || {};
+    seccionTexto(cont, "diplotech", dt);
+    var puntos = h("div", "editor");
+    puntos.id = "editor-puntos";
+    ((dt.puntos) || []).forEach(function (p) { puntos.appendChild(filaTarjeta(p)); });
+    cont.appendChild(puntos);
+    var bpun = h("button", "btn btn--anadir", "＋ Añadir punto");
+    bpun.type = "button";
+    bpun.addEventListener("click", function () { puntos.appendChild(filaTarjeta({})); });
+    cont.appendChild(bpun);
+    cont.appendChild(campo("Texto del botón", input("text", "campo__control c-diplotech-boton-texto", (dt.boton || {}).texto || "", "Visitar DiploTech ↗")));
+    cont.appendChild(campo("URL del botón (https://…)", input("text", "campo__control c-diplotech-boton-url", (dt.boton || {}).url || "", "https://diplotech.es/")));
+    cont.appendChild(campo("Nota al pie (máx. 140)", input("text", "campo__control c-diplotech-nota", dt.nota || "", "Servicio de Pelotxo (DiploTech) · …")));
+
     // ---- Secciones de la web (mostrar / ocultar / añadir / quitar) ----
     var secc = c.secciones || {};
-    var vis = Array.isArray(secc.visibles) ? secc.visibles : ["asociacion", "programacion", "noticias", "apps", "barrioteca", "ubicacion", "contacto"];
+    var vis = Array.isArray(secc.visibles) ? secc.visibles : ["asociacion", "programacion", "noticias", "apps", "barrioteca", "diplotech", "ubicacion", "contacto"];
 
     cont.appendChild(h("div", "seccion", "Secciones de la web · mostrar u ocultar"));
     var visCont = h("div", "editor");
-    [["asociacion", "Asociación"], ["programacion", "Programación"], ["noticias", "Noticias"], ["apps", "Apps"], ["barrioteca", "Barrioteca"], ["ubicacion", "Ubicación"], ["contacto", "Contacto"]].forEach(function (par) {
+    [["asociacion", "Asociación"], ["programacion", "Programación"], ["noticias", "Noticias"], ["apps", "Apps"], ["barrioteca", "Barrioteca"], ["diplotech", "DiploTech"], ["ubicacion", "Ubicación"], ["contacto", "Contacto"]].forEach(function (par) {
       var chk = input("checkbox", "s-visible-" + par[0], null);
       chk.checked = vis.indexOf(par[0]) !== -1;
       var lab = h("label", "campo__check", "");
@@ -542,15 +559,14 @@
 
   function recogerListas(cont, tipo) {
     var out = [];
-    var orden = { tarjetas: 0, pasos: 1 };
-    var listas = cont.querySelectorAll(".editor");
-    var l = listas[orden[tipo]];
+    var orden = { tarjetas: "editor-tarjetas", pasos: "editor-pasos", puntos: "editor-puntos" };
+    var l = document.getElementById(orden[tipo] || ("editor-" + tipo));
     if (!l) return out;
     l.querySelectorAll(".fila").forEach(function (f) {
       var titulo = f.querySelector(".fila__titulo").value;
       var texto = f.querySelector(".fila__texto").value;
       if (titulo || texto) {
-        out.push(tipo === "tarjetas"
+        out.push(tipo === "tarjetas" || tipo === "puntos"
           ? { icono: f.querySelector(".fila__icono").value, titulo: titulo, texto: texto }
           : { titulo: titulo, texto: texto });
       }
@@ -575,8 +591,16 @@
       barrioteca: Object.assign(recogerSeccion("barrioteca"), {
         pasos: recogerListas(cont, "pasos")
       }),
+      diplotech: Object.assign(recogerSeccion("diplotech"), {
+        puntos: recogerListas(cont, "puntos"),
+        boton: {
+          texto: cont.querySelector(".c-diplotech-boton-texto").value,
+          url: cont.querySelector(".c-diplotech-boton-url").value
+        },
+        nota: cont.querySelector(".c-diplotech-nota").value
+      }),
       secciones: (function () {
-        var visibles = ["asociacion", "programacion", "noticias", "apps", "barrioteca", "ubicacion", "contacto"].filter(function (k) {
+        var visibles = ["asociacion", "programacion", "noticias", "apps", "barrioteca", "diplotech", "ubicacion", "contacto"].filter(function (k) {
           var chk = cont.querySelector(".s-visible-" + k);
           return chk && chk.checked;
         });

@@ -13,7 +13,8 @@ y el índice de los proyectos digitales que impulsa.
 
 Web estática (HTML + CSS + JavaScript puro, sin frameworks ni CDN de scripts) con el tema visual
 de la Barrioteca y la identidad de Lebeche. Secciones: asociación, programación, noticias,
-aplicaciones, Barrioteca Acalencá, ubicación y contacto. Cada evento de la programación puede
+aplicaciones, Barrioteca Acalencá, Participa, el servicio destacado DiploTech (reparación de
+ordenadores de Pelotxo), ubicación y contacto. Cada evento de la programación puede
 añadirse al calendario del móvil/ordenador (descarga `.ics` o enlace a Google Calendar).
 
 ### Cómo editar sin saber código

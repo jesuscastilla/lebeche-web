@@ -32,6 +32,19 @@ window.CONTENIDO_LEBECHE = {
             { "titulo": "Impulsa cuadrillas", "texto": "Participa en proyectos concretos como Soberanía Alimentaria, Aperturas Acalencá, Subversiones o nuevas ideas." }
         ]
     },
+    "diplotech": {
+        "etiqueta": "Servicio de una mondera",
+        "titulo": "Una segunda vida",
+        "em": "para tu ordenador",
+        "intro": "Pelotxo, una de las monderas de Lebeche, repara ordenadores y les da una segunda vida: diagnóstico, reparación y puesta a punto con precios populares para que sigan funcionando años. Cada equipo que se arregla es un residuo electrónico menos.",
+        "puntos": [
+            { "icono": "🛠️", "titulo": "Diagnóstico y reparación", "texto": "Revisamos qué le pasa a tu ordenador y te decimos qué merece la pena arreglar, sin compromiso." },
+            { "icono": "💾", "titulo": "Puesta a punto", "texto": "Disco SSD, más memoria, sistema limpio y actualizado (Linux o el que uses) para que vuelva a volar." },
+            { "icono": "♻️", "titulo": "Menos basura electrónica", "texto": "Alargar la vida de un equipo evita residuos electrónicos; lo que ya no sirve se reutiliza o se recicla bien." }
+        ],
+        "boton": { "texto": "Visitar DiploTech ↗", "url": "https://diplotech.es/" },
+        "nota": "Servicio de Pelotxo (DiploTech) · hola@diplotech.es · 644 707 327"
+    },
     "ubicacion": { "etiqueta": "Ubicación", "titulo": "Dónde", "em": "estamos", "intro": "Nuestra sede y punto de encuentro está en el centro social y espacio vecinal Acalencá, en Salobreña: un lugar abierto para actividades, talleres, asambleas y la Barrioteca." },
     "contacto": { "etiqueta": "Contacto", "titulo": "Habla con", "em": "nosotras", "intro": "Si quieres hacerte morrallera, proponer una actividad cultural o sumarte a una comisión, escríbenos o pásate por Acalencá. Estaremos encantadas de recibirte." },
     "pie": {
@@ -39,7 +52,7 @@ window.CONTENIDO_LEBECHE = {
         "creditos": "Asociación Cultural y Vecinal Lebeche. Web libre mantenida desde la Comisión Raíz."
     },
     "secciones": {
-        "visibles": ["asociacion", "programacion", "noticias", "apps", "barrioteca", "ubicacion", "contacto"],
+        "visibles": ["asociacion", "programacion", "noticias", "apps", "barrioteca", "diplotech", "ubicacion", "contacto"],
         "extras": []
     }
 };

@@ -77,7 +77,7 @@ if ($tipo === 'apps' && is_array($decoded)) {
 }
 if ($tipo === 'contenido' && is_array($decoded)) {
     $secc = isset($decoded['secciones']) && is_array($decoded['secciones']) ? $decoded['secciones'] : [];
-    $permitidas = ['asociacion', 'programacion', 'noticias', 'apps', 'barrioteca', 'ubicacion', 'contacto'];
+    $permitidas = ['asociacion', 'programacion', 'noticias', 'apps', 'barrioteca', 'diplotech', 'ubicacion', 'contacto'];
     $visibles = isset($secc['visibles']) && is_array($secc['visibles']) ? $secc['visibles'] : $permitidas;
     foreach ($visibles as $v) {
         if (!in_array($v, $permitidas, true)) lebeche_error(400, 'No se guardó: sección visible desconocida.');
@@ -89,6 +89,23 @@ if ($tipo === 'contenido' && is_array($decoded)) {
         if (isset($ex['etiqueta']) && mb_strlen($ex['etiqueta']) > 60) lebeche_error(400, 'No se guardó: la etiqueta de la sección extra ' . ($i + 1) . ' es demasiado larga.');
         if (isset($ex['intro']) && mb_strlen($ex['intro']) > 600) lebeche_error(400, 'No se guardó: la sección extra ' . ($i + 1) . ' supera los 600 caracteres.');
     }
+    $dt = isset($decoded['diplotech']) && is_array($decoded['diplotech']) ? $decoded['diplotech'] : [];
+    if (isset($dt['titulo']) && mb_strlen($dt['titulo']) > 140) lebeche_error(400, 'No se guardó: el título de DiploTech es demasiado largo.');
+    if (isset($dt['intro']) && mb_strlen($dt['intro']) > 300) lebeche_error(400, 'No se guardó: la introducción de DiploTech supera los 300 caracteres.');
+    $puntos = isset($dt['puntos']) && is_array($dt['puntos']) ? $dt['puntos'] : [];
+    if (count($puntos) > 3) lebeche_error(400, 'No se guardó: demasiados puntos en DiploTech (máximo 3).');
+    foreach ($puntos as $i => $p) {
+        if (isset($p['titulo']) && mb_strlen($p['titulo']) > 100) lebeche_error(400, 'No se guardó: el punto ' . ($i + 1) . ' de DiploTech tiene un título demasiado largo.');
+        if (isset($p['texto']) && mb_strlen($p['texto']) > 200) lebeche_error(400, 'No se guardó: el punto ' . ($i + 1) . ' de DiploTech supera los 200 caracteres.');
+        if (isset($p['icono']) && mb_strlen($p['icono']) > 20) lebeche_error(400, 'No se guardó: el icono del punto ' . ($i + 1) . ' de DiploTech es demasiado largo.');
+    }
+    $boton = isset($dt['boton']) && is_array($dt['boton']) ? $dt['boton'] : [];
+    if (isset($boton['texto']) && mb_strlen($boton['texto']) > 60) lebeche_error(400, 'No se guardó: el texto del botón de DiploTech es demasiado largo.');
+    if (!empty($boton['url'])) {
+        if (mb_strlen($boton['url']) > 300) lebeche_error(400, 'No se guardó: la URL de DiploTech es demasiado larga.');
+        if (!preg_match('~^https?://~i', $boton['url'])) lebeche_error(400, 'No se guardó: la URL de DiploTech debe empezar por http(s)://.');
+    }
+    if (isset($dt['nota']) && mb_strlen($dt['nota']) > 140) lebeche_error(400, 'No se guardó: la nota de DiploTech es demasiado larga.');
 }
 
 if (!is_dir(DATA_DIR)) {

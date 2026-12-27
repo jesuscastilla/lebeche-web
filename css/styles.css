@@ -147,6 +147,16 @@ h1,h2,h3,h4{font-family:var(--fuente-titulos);line-height:1.15;font-weight:700;c
 .instalacion p{margin-bottom:8px}
 .instalacion .boton{margin-top:14px}
 
+/* DiploTech · sección destacada */
+.destacado{background:linear-gradient(135deg,var(--azul-claro),#F2FAFE);border:1px solid #CBE7F3;border-radius:var(--radio-xl);padding:30px;box-shadow:var(--sombra-suave)}
+.destacado__puntos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.destacado__punto{background:var(--blanco);border:1px solid #CBE7F3;border-radius:var(--radio);padding:22px 20px;box-shadow:var(--sombra-suave)}
+.destacado__punto h3{font-size:1.12rem;margin-bottom:8px}
+.destacado__punto p{color:var(--tinta-suave);font-size:.93rem}
+.destacado__pie{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:24px}
+.destacado__nota{color:var(--azul-profundo);font-size:.9rem;font-weight:600;flex:1;min-width:220px}
+.destacado__nota[hidden]{display:none}
+
 /* Ubicación */
 .ubicacion{display:grid;grid-template-columns:.85fr 1.15fr;gap:26px;align-items:stretch}
 .ubicacion__datos{background:var(--blanco);border:1px solid var(--borde);border-radius:var(--radio-xl);padding:32px;box-shadow:var(--sombra-suave);display:flex;flex-direction:column;gap:12px}
@@ -213,6 +223,7 @@ h1,h2,h3,h4{font-family:var(--fuente-titulos);line-height:1.15;font-weight:700;c
   .menu a{text-align:center;padding:12px;border-radius:12px}
   .columnas{grid-template-columns:1fr}
   .pasos{grid-template-columns:repeat(2,1fr)}
+  .destacado__puntos{grid-template-columns:1fr}
   .ubicacion{grid-template-columns:1fr}
   .pie__interior{grid-template-columns:1fr;gap:24px}
 }

@@ -502,6 +502,21 @@
     return div;
   }
 
+  function crearPuntoDiplotech(p) {
+    var div = crear("div", "destacado__punto");
+    var icono = crear("span", "tarjeta__icono");
+    icono.textContent = p.icono || "✨";
+    icono.setAttribute("aria-hidden", "true");
+    var titulo = crear("h3", "");
+    titulo.textContent = p.titulo || "";
+    var texto = crear("p", "");
+    texto.textContent = p.texto || "";
+    div.appendChild(icono);
+    div.appendChild(titulo);
+    div.appendChild(texto);
+    return div;
+  }
+
   function renderContenido(c) {
     var hero = c.hero || {};
     setText("hero-sobre", hero.sobre);
@@ -521,11 +536,31 @@
     pintarSeccion(c, "ubicacion");
     pintarSeccion(c, "contacto");
     pintarSeccion(c, "barrioteca");
+    pintarSeccion(c, "diplotech");
 
     var pasos = document.getElementById("pasos-barrioteca");
     if (pasos && (c.barrioteca || {}).pasos) {
       pasos.innerHTML = "";
       c.barrioteca.pasos.forEach(function (p, i) { pasos.appendChild(crearPaso(p, i)); });
+    }
+
+    // DiploTech: puntos, botón y nota desde contenido.json
+    var dt = c.diplotech || {};
+    var listaPuntos = document.getElementById("puntos-diplotech");
+    if (listaPuntos) {
+      listaPuntos.innerHTML = "";
+      (dt.puntos || []).forEach(function (p) { listaPuntos.appendChild(crearPuntoDiplotech(p)); });
+    }
+    var enlaceDiplotech = document.getElementById("enlace-diplotech");
+    if (enlaceDiplotech) {
+      var db = dt.boton || {};
+      if (db.texto) enlaceDiplotech.textContent = db.texto;
+      if (db.url) enlaceDiplotech.href = db.url;
+    }
+    var notaDiplotech = document.getElementById("nota-diplotech");
+    if (notaDiplotech) {
+      if (dt.nota) { notaDiplotech.textContent = dt.nota; notaDiplotech.hidden = false; }
+      else { notaDiplotech.hidden = true; }
     }
 
     // Secciones: ocultar/mostrar y añadir las extra
@@ -537,7 +572,7 @@
   }
 
   // ---- Secciones visibles y secciones extra (personalizadas) ----
-  var SECCIONES_CORE = ["asociacion", "programacion", "noticias", "apps", "barrioteca", "ubicacion", "contacto"];
+  var SECCIONES_CORE = ["asociacion", "programacion", "noticias", "apps", "barrioteca", "diplotech", "ubicacion", "contacto"];
 
   function aplicarSecciones(c) {
     var secc = c.secciones || {};
